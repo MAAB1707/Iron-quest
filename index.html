@@ -1,0 +1,2036 @@
+<!DOCTYPE html>
+<html lang="ru" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>IRON QUEST — РПГ-тренировки дома</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <style>
+    * { box-sizing: border-box; font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+    body { background-color: #090d16; color: #f1f5f9; overflow-x: hidden; }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #0f172a; }
+    ::-webkit-scrollbar-thumb { background: #334155; border-radius: 9999px; }
+
+    /* Custom Articulated Character SVG Animations */
+    @keyframes char-pushup-body {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(15px) rotate(5deg); }
+    }
+    @keyframes char-pike-body {
+      0%, 100% { transform: translate(0px, 0px); }
+      50% { transform: translate(-8px, 14px); }
+    }
+    @keyframes char-dips-body {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(16px); }
+    }
+    @keyframes char-squat-torso {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(22px); }
+    }
+    @keyframes char-squat-arms {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(-55deg); }
+    }
+    @keyframes char-lunge-body {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(16px); }
+    }
+    @keyframes char-bridge-hips {
+      0%, 100% { transform: translateY(10px); }
+      50% { transform: translateY(-10px); }
+    }
+    @keyframes char-plank-breathe {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-2.5px); }
+    }
+    @keyframes char-climber-l {
+      0%, 100% { transform: translate(0px, 0px); }
+      50% { transform: translate(-26px, -6px); }
+    }
+    @keyframes char-climber-r {
+      0%, 100% { transform: translate(-26px, -6px); }
+      50% { transform: translate(0px, 0px); }
+    }
+    @keyframes char-deadbug-arm {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(-65deg); }
+    }
+    @keyframes char-deadbug-leg {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(55deg); }
+    }
+    @keyframes char-cat {
+      0%, 100% { transform: translateY(-6px) scaleY(1.06); }
+      50% { transform: translateY(5px) scaleY(0.92); }
+    }
+    @keyframes char-superman {
+      0%, 100% { transform: translateY(3px) rotate(0deg); }
+      50% { transform: translateY(-8px) rotate(-6deg); }
+    }
+    @keyframes char-neck-head {
+      0%, 100% { transform: rotate(0deg); }
+      25% { transform: rotate(-16deg); }
+      75% { transform: rotate(16deg); }
+    }
+    @keyframes char-calf-up {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-13px); }
+    }
+
+    .anim-pushup-body { animation: char-pushup-body 1.8s ease-in-out infinite; transform-origin: 148px 94px; }
+    .anim-pike-body { animation: char-pike-body 1.8s ease-in-out infinite; }
+    .anim-dips-body { animation: char-dips-body 1.8s ease-in-out infinite; }
+    .anim-squat-torso { animation: char-squat-torso 2.0s ease-in-out infinite; }
+    .anim-squat-arms { animation: char-squat-arms 2.0s ease-in-out infinite; transform-origin: 96px 46px; }
+    .anim-lunge-body { animation: char-lunge-body 2.0s ease-in-out infinite; }
+    .anim-bridge-hips { animation: char-bridge-hips 2.0s ease-in-out infinite; }
+    .anim-plank-breathe { animation: char-plank-breathe 2.2s ease-in-out infinite; }
+    .anim-climber-l { animation: char-climber-l 0.85s ease-in-out infinite; }
+    .anim-climber-r { animation: char-climber-r 0.85s ease-in-out infinite; }
+    .anim-deadbug-arm { animation: char-deadbug-arm 2.0s ease-in-out infinite; transform-origin: 76px 84px; }
+    .anim-deadbug-leg { animation: char-deadbug-leg 2.0s ease-in-out infinite; transform-origin: 118px 86px; }
+    .anim-cat { animation: char-cat 2.4s ease-in-out infinite; transform-origin: 95px 75px; }
+    .anim-superman { animation: char-superman 2.0s ease-in-out infinite; transform-origin: 95px 86px; }
+    .anim-neck-head { animation: char-neck-head 3.0s ease-in-out infinite; transform-origin: 95px 50px; }
+    .anim-calf-up { animation: char-calf-up 1.5s ease-in-out infinite; }
+
+    .glass-card {
+      background: linear-gradient(145deg, rgba(19, 27, 46, 0.95), rgba(15, 23, 42, 0.92));
+      border: 1px solid rgba(51, 65, 85, 0.65);
+      box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+    }
+    .xp-shimmer {
+      background: linear-gradient(90deg, #06b6d4, #10b981, #f59e0b);
+      background-size: 200% 100%;
+      animation: shimmer 3s linear infinite;
+    }
+    @keyframes shimmer {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 200% 50%; }
+    }
+  </style>
+</head>
+<body class="min-h-screen pb-20 md:pb-10">
+
+  <!-- TOP RPG HUD -->
+  <header class="sticky top-0 z-40 border-b border-slate-800/80 bg-[#090d16]/95 backdrop-blur-md">
+    <div class="max-w-6xl mx-auto px-3 sm:px-6 py-3">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <!-- Brand & Level -->
+        <div class="flex items-center gap-3">
+          <div class="relative flex flex-col items-center justify-center w-14 h-14 rounded-2xl bg-gradient-to-br from-slate-800 to-slate-900 border-2 border-cyan-400/80 shadow-lg shadow-cyan-500/20 shrink-0">
+            <div id="hud-avatar-icon" class="leading-none">
+              <svg viewBox="0 0 36 36" class="w-7 h-7">
+                <path d="M18 3 L30 8 V17 C30 25 24.5 30.5 18 33 C11.5 30.5 6 25 6 17 V8 Z" fill="#0f172a" stroke="#22d3ee" stroke-width="2.2"/>
+                <path d="M18 8 L24 11 V17 C24 21.5 21.5 25 18 27 C14.5 25 12 21.5 12 17 V11 Z" fill="#06b6d4" opacity="0.25"/>
+                <path d="M14 18 L17 21 L23 14" fill="none" stroke="#10b981" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <span class="mt-0.5 px-1.5 py-0.2 rounded bg-amber-400 text-slate-950 font-black text-[10px] leading-tight tracking-tight">LVL <span id="hud-level">1</span></span>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <h1 class="text-sm sm:text-base font-extrabold tracking-tight text-white">IRON QUEST</h1>
+              <span id="hud-rank" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">Страж Осанки</span>
+            </div>
+            <div class="flex items-center gap-2 mt-1">
+              <div class="w-28 sm:w-44 h-2 bg-slate-800 rounded-full overflow-hidden">
+                <div id="hud-xp-bar" class="h-full xp-shimmer rounded-full transition-all duration-500" style="width: 10%"></div>
+              </div>
+              <span id="hud-xp-text" class="text-[11px] font-medium text-slate-400">0 / 150 XP</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- RPG Currencies & Quick Actions -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          <div class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-800/80 border border-slate-700/70 text-xs font-bold text-orange-400" title="Серия тренировок (Стрик)">
+            <span>🔥</span><span id="hud-streak">0</span>
+          </div>
+          <div class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-800/80 border border-slate-700/70 text-xs font-bold text-sky-400" title="Щиты от срыва (защищают серию при пропуске)">
+            <span>🛡️</span><span id="hud-shields">1</span>
+          </div>
+          <div class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-800/80 border border-slate-700/70 text-xs font-bold text-amber-400" title="Золото (тратится в Лавке плюшек)">
+            <span>🪙</span><span id="hud-gold">50</span>
+          </div>
+          <button id="btn-sound-toggle" class="p-2 rounded-lg bg-slate-800/80 hover:bg-slate-700 border border-slate-700/70 text-slate-300 transition" title="Звук таймера">
+            <i data-lucide="volume-2" class="w-4 h-4"></i>
+          </button>
+          <button id="btn-quick-backup" class="hidden sm:flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/30 text-emerald-300 text-xs font-semibold transition" title="Локальное сохранение и бэкап">
+            <i data-lucide="hard-drive" class="w-3.5 h-3.5"></i>
+            <span>Сохранено</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <nav class="flex items-center gap-1.5 mt-3 overflow-x-auto pb-0.5 no-scrollbar">
+        <button data-tab="quests" class="nav-tab flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition bg-cyan-500 text-slate-950">
+          <i data-lucide="swords" class="w-4 h-4"></i>
+          <span>Квесты и Курс</span>
+        </button>
+        <button data-tab="rpg" class="nav-tab flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition bg-slate-800/70 text-slate-300 hover:bg-slate-800">
+          <i data-lucide="shield" class="w-4 h-4"></i>
+          <span>Герой и Плюшки</span>
+        </button>
+        <button data-tab="progress" class="nav-tab flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition bg-slate-800/70 text-slate-300 hover:bg-slate-800">
+          <i data-lucide="trending-up" class="w-4 h-4"></i>
+          <span>Прогресс и Бэкап</span>
+        </button>
+        <button data-tab="library" class="nav-tab flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition bg-slate-800/70 text-slate-300 hover:bg-slate-800">
+          <i data-lucide="play-circle" class="w-4 h-4"></i>
+          <span>Видео и Техника</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-3 sm:px-6 pt-5 space-y-6">
+
+    <!-- ==================== TAB 1: QUESTS & WORKOUT GENERATOR ==================== -->
+    <section id="tab-quests" class="tab-panel space-y-5">
+      <!-- Hero Banner / Motivation & PC-worker Anti-Laziness Card -->
+      <div class="glass-card rounded-2xl p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4 border-l-4 border-l-cyan-400">
+        <div class="space-y-1.5">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-300">Цель: Атлет 183 см / 78 кг</span>
+            <span id="course-tier-badge" class="text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-amber-500/20 text-amber-300">Этап 1: База и Осанка</span>
+          </div>
+          <h2 class="text-lg sm:text-xl font-extrabold text-white" id="daily-greeting">Готов к новому квесту?</h2>
+          <p class="text-xs sm:text-sm text-slate-400 max-w-2xl">
+            Курс автоматически подстраивается под твой уровень РПГ. Упражнения подобраны под работу за ПК: бережём поясницу и шею, строим рельефный верх, пресс и сильные ноги без инвентаря за 15–20 минут.
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 shrink-0">
+          <button id="btn-start-workout" class="flex items-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-r from-cyan-500 to-emerald-500 hover:from-cyan-400 hover:to-emerald-400 text-slate-950 font-extrabold text-sm shadow-lg shadow-cyan-500/25 transition transform active:scale-95">
+            <i data-lucide="play" class="w-4 h-4 fill-current"></i>
+            <span>НАЧАТЬ КВЕСТ</span>
+          </button>
+          <button id="btn-regenerate-plan" class="flex items-center gap-1.5 px-3.5 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs sm:text-sm font-semibold transition" title="Сгенерировать новый набор упражнений">
+            <i data-lucide="refresh-cw" class="w-4 h-4"></i>
+            <span>Пересобрать</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Auto-Rotation Schedule & Multi-Level Course Roadmap -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <div class="glass-card rounded-2xl p-4 flex flex-col justify-between gap-3 border border-cyan-500/20">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="text-sm font-bold text-white flex items-center gap-2">
+              <i data-lucide="calendar-check" class="w-4 h-4 text-cyan-400"></i>
+              Авто-расписание (3–4 раза/нед)
+            </h3>
+            <label class="inline-flex items-center gap-2 cursor-pointer text-xs font-semibold text-cyan-300">
+              <input type="checkbox" id="toggle-auto-rotate" class="accent-cyan-400 w-4 h-4 rounded" checked />
+              <span>Авто-смена дня</span>
+            </label>
+          </div>
+          <div class="grid grid-cols-3 gap-2 text-center" id="rotation-days-ui">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+
+        <div class="glass-card rounded-2xl p-4 space-y-2.5 border border-purple-500/20">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-bold text-white flex items-center gap-2">
+              <i data-lucide="map" class="w-4 h-4 text-purple-400"></i>
+              План развития на уровни вперёд
+            </h3>
+            <span class="text-[11px] text-slate-400">Безопасная адаптация</span>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-[11px]" id="roadmap-stages-ui">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Mode Selector & Difficulty -->
+      <div class="grid grid-cols-1 lg:grid-cols-4 gap-4">
+        <div class="lg:col-span-3 glass-card rounded-2xl p-4">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="text-sm font-bold text-slate-200 flex items-center gap-2">
+              <i data-lucide="compass" class="w-4 h-4 text-cyan-400"></i>
+              Режим тренировки (выбери под настроение)
+            </h3>
+            <div class="flex items-center gap-1.5">
+              <span class="text-xs text-slate-400 hidden sm:inline">Сложность:</span>
+              <select id="select-difficulty" class="bg-slate-800 border border-slate-700 text-xs font-semibold text-slate-200 rounded-lg px-2.5 py-1.5 focus:outline-none focus:border-cyan-500">
+                <option value="easy">Лайт (входной)</option>
+                <option value="normal" selected>Норма (15–20 мин)</option>
+                <option value="hard">Хардкор (+25% XP)</option>
+              </select>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-5 gap-2" id="mode-buttons">
+            <button data-mode="standard" class="mode-btn p-2.5 rounded-xl border text-left transition">
+              <div class="text-base mb-0.5">⚔️</div>
+              <div class="text-xs font-bold text-white">Всё тело</div>
+              <div class="text-[11px] text-slate-400">15–20 мин · 120 XP</div>
+            </button>
+            <button data-mode="legs_abs" class="mode-btn p-2.5 rounded-xl border text-left transition">
+              <div class="text-base mb-0.5">🦵</div>
+              <div class="text-xs font-bold text-white">Ноги + Пресс</div>
+              <div class="text-[11px] text-slate-400">18 мин · 135 XP</div>
+            </button>
+            <button data-mode="upper_posture" class="mode-btn p-2.5 rounded-xl border text-left transition">
+              <div class="text-base mb-0.5">💪</div>
+              <div class="text-xs font-bold text-white">Верх + Осанка</div>
+              <div class="text-[11px] text-slate-400">18 мин · 130 XP</div>
+            </button>
+            <button data-mode="lazy" class="mode-btn p-2.5 rounded-xl border text-left transition">
+              <div class="text-base mb-0.5">⚡</div>
+              <div class="text-xs font-bold text-amber-300">Ленивый квест</div>
+              <div class="text-[11px] text-slate-400">5 мин · Спасёт стрик!</div>
+            </button>
+            <button data-mode="pc_break" class="mode-btn p-2.5 rounded-xl border text-left transition">
+              <div class="text-base mb-0.5">🪑</div>
+              <div class="text-xs font-bold text-emerald-300">Перерыв у ПК</div>
+              <div class="text-[11px] text-slate-400">2 мин · +35 XP</div>
+            </button>
+          </div>
+        </div>
+
+        <!-- Daily Bonus / Streak Rescue Info -->
+        <div class="glass-card rounded-2xl p-4 flex flex-col justify-between border border-amber-500/25 bg-amber-500/5">
+          <div>
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-amber-300 uppercase">Анти-Лень Механика</span>
+              <span class="text-base">🛡️</span>
+            </div>
+            <p class="text-xs text-slate-300 mt-2 leading-relaxed">
+              Лень делать полную тренировку? Включи <b>«Ленивый квест»</b> на 5 минут — серия не сгорит, а за каждые 3 тренировки даётся <b>Щит от срыва</b>.
+            </p>
+          </div>
+          <div class="mt-3 pt-2.5 border-t border-slate-800 flex items-center justify-between text-xs">
+            <span class="text-slate-400">Награда за квест:</span>
+            <span id="plan-reward-preview" class="font-extrabold text-amber-400">+120 XP · +25 🪙</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Current Workout Plan List -->
+      <div class="space-y-3">
+        <div class="flex items-center justify-between">
+          <h3 class="text-base font-extrabold text-white flex items-center gap-2">
+            <i data-lucide="list-checks" class="w-4 h-4 text-emerald-400"></i>
+            <span id="plan-title">План на сегодня: Сбалансированный курс</span>
+          </h3>
+          <span id="plan-meta" class="text-xs font-semibold text-slate-400">6 упражнений · ~18 мин</span>
+        </div>
+        <div id="workout-plan-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: RPG HERO, STATS & PERKS ==================== -->
+    <section id="tab-rpg" class="tab-panel hidden space-y-5">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+        <!-- Hero Stats -->
+        <div class="glass-card rounded-2xl p-5 space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="text-base font-extrabold text-white flex items-center gap-2">
+              <i data-lucide="user-check" class="w-4 h-4 text-cyan-400"></i>
+              Характеристики Атлета
+            </h3>
+            <span id="rpg-title-badge" class="text-xs font-bold px-2.5 py-1 rounded-lg bg-purple-500/20 text-purple-300 border border-purple-500/30">Новичок</span>
+          </div>
+          <div class="space-y-3.5" id="rpg-stats-bars">
+            <!-- Rendered by JS -->
+          </div>
+          <div class="pt-3 border-t border-slate-800 text-xs text-slate-400 leading-relaxed">
+            Каждое упражнение качает свою ветку характеристик. Повышение уровня автоматически усиливает курс тренировок!
+          </div>
+        </div>
+
+        <!-- Perk Shop ("Лавка Плюшек") -->
+        <div class="lg:col-span-2 glass-card rounded-2xl p-5 space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="text-base font-extrabold text-white flex items-center gap-2">
+              <i data-lucide="sparkles" class="w-4 h-4 text-amber-400"></i>
+              Лавка Плюшек и Бонусов
+            </h3>
+            <div class="text-sm font-extrabold text-amber-400">Баланс: <span id="shop-gold">50</span> 🪙</div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="perk-shop-grid">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Achievements & Realistic Physique Guide -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+        <div class="lg:col-span-2 glass-card rounded-2xl p-5 space-y-4">
+          <h3 class="text-base font-extrabold text-white flex items-center gap-2">
+            <i data-lucide="award" class="w-4 h-4 text-emerald-400"></i>
+            Достижения
+          </h3>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3" id="achievements-grid">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+
+        <!-- Realistic Advice for 183cm / 78kg -->
+        <div class="glass-card rounded-2xl p-5 space-y-3 border border-emerald-500/20">
+          <h3 class="text-base font-extrabold text-white flex items-center gap-2">
+            <i data-lucide="target" class="w-4 h-4 text-emerald-400"></i>
+            К телу как на фото (183 см / 78 кг)
+          </h3>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            У тебя отличный стартовый вес (78 кг при 183 см). Чтобы проявить рельефный пресс, грудь и сильные ноги без зала, важны 3 правила:
+          </p>
+          <ul class="text-xs text-slate-300 space-y-2">
+            <li class="flex items-start gap-2">
+              <span class="text-emerald-400 font-bold">1.</span>
+              <span><b>Белок ~130–150 г/день:</b> курица, яйца, творог, рыба, бобовые. Без белка мышцы не растут.</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-emerald-400 font-bold">2.</span>
+              <span><b>Прогрессия нагрузки:</b> по мере роста уровня РПГ приложение заменяет обычные отжимания и приседания на алмазные, пайк-отжимания и болгарские выпады.</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-emerald-400 font-bold">3.</span>
+              <span><b>7 000–8 000 шагов:</b> компенсирует сидячую работу за ПК и сжигает лишний жир на животе.</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: PROGRESS, CHARTS & LOCAL BACKUP ==================== -->
+    <section id="tab-progress" class="tab-panel hidden space-y-5">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+        <!-- Body Measurements Form -->
+        <div class="glass-card rounded-2xl p-5 space-y-4">
+          <h3 class="text-base font-extrabold text-white flex items-center gap-2">
+            <i data-lucide="ruler" class="w-4 h-4 text-cyan-400"></i>
+            Замеры тела
+          </h3>
+          <form id="form-measurements" class="space-y-3">
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-400 mb-1">Вес (кг)</label>
+                <input type="number" step="0.1" id="input-weight" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-cyan-500" required />
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-400 mb-1">Талия (см)</label>
+                <input type="number" step="0.5" id="input-waist" placeholder="82" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-cyan-500" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-400 mb-1">Грудь (см)</label>
+                <input type="number" step="0.5" id="input-chest" placeholder="100" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-cyan-500" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-400 mb-1">Бедро (см)</label>
+                <input type="number" step="0.5" id="input-thigh" placeholder="56" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-cyan-500" />
+              </div>
+            </div>
+            <button type="submit" class="w-full py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-sm transition">
+              Записать замер (+15 XP)
+            </button>
+          </form>
+          <div class="text-xs text-slate-400 flex items-center justify-between pt-2 border-t border-slate-800">
+            <span>Рост: <b class="text-slate-200">183 см</b></span>
+            <span>ИМТ: <b id="bmi-value" class="text-emerald-400">23.3</b></span>
+          </div>
+        </div>
+
+        <!-- Weight Chart -->
+        <div class="lg:col-span-2 glass-card rounded-2xl p-5 space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-base font-extrabold text-white">Динамика веса и замеров</h3>
+            <span class="text-xs text-slate-400">Сохраняется локально</span>
+          </div>
+          <div class="relative h-64">
+            <canvas id="weightChart"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- History & Local Backup -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+        <div class="lg:col-span-2 glass-card rounded-2xl p-5 space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-base font-extrabold text-white flex items-center gap-2">
+              <i data-lucide="history" class="w-4 h-4 text-emerald-400"></i>
+              Журнал тренировок
+            </h3>
+            <span id="history-count" class="text-xs font-semibold text-slate-400">0 тренировок</span>
+          </div>
+          <div id="workout-history-list" class="space-y-2 max-h-72 overflow-y-auto pr-1">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+
+        <!-- Local Storage & JSON Backup -->
+        <div class="glass-card rounded-2xl p-5 space-y-4 border border-cyan-500/20">
+          <h3 class="text-base font-extrabold text-white flex items-center gap-2">
+            <i data-lucide="database" class="w-4 h-4 text-cyan-400"></i>
+            Сохранность данных
+          </h3>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            Прогресс автоматически сохраняется локально в браузере (<code class="text-cyan-300">localStorage</code>). Чтобы перенести данные между ПК и телефоном или не потерять при очистке кэша, скачай файл-бэкап.
+          </p>
+          <div class="space-y-2.5">
+            <button id="btn-export-json" class="w-full flex items-center justify-center gap-2 py-2.5 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-500/40 text-emerald-300 font-bold text-xs sm:text-sm transition">
+              <i data-lucide="download" class="w-4 h-4"></i>
+              <span>Скачать бэкап (.json)</span>
+            </button>
+            <label class="w-full flex items-center justify-center gap-2 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 font-bold text-xs sm:text-sm transition cursor-pointer">
+              <i data-lucide="upload" class="w-4 h-4"></i>
+              <span>Восстановить из файла</span>
+              <input type="file" id="input-import-json" accept=".json" class="hidden" />
+            </label>
+            <button id="btn-reset-confirm" class="w-full py-2 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/30 text-rose-400 font-semibold text-xs transition">
+              Сбросить весь прогресс
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: EXERCISE LIBRARY (ANIMATIONS & VIDEOS) ==================== -->
+    <section id="tab-library" class="tab-panel hidden space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <h2 class="text-lg font-extrabold text-white">База упражнений: Анимация и Видео</h2>
+        <div class="flex flex-wrap gap-1.5" id="library-filters">
+          <button data-filter="all" class="lib-filter px-3 py-1.5 rounded-lg text-xs font-bold bg-cyan-500 text-slate-950">Все</button>
+          <button data-filter="upper" class="lib-filter px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-slate-300">Грудь и Руки</button>
+          <button data-filter="legs" class="lib-filter px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-slate-300">Ноги</button>
+          <button data-filter="core" class="lib-filter px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-slate-300">Пресс и Кор</button>
+          <button data-filter="posture" class="lib-filter px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-slate-300">Спина и Шея (ПК)</button>
+        </div>
+      </div>
+      <div id="library-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <!-- Rendered by JS -->
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== MODAL: INTERACTIVE WORKOUT PLAYER & TIMER ==================== -->
+  <div id="player-modal" class="fixed inset-0 z-50 hidden bg-slate-950/95 backdrop-blur-md flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
+    <div class="w-full max-w-2xl glass-card rounded-3xl p-5 sm:p-7 space-y-5 border border-cyan-500/30 my-auto">
+      <!-- Top bar -->
+      <div class="flex items-center justify-between">
+        <div>
+          <span id="player-step-badge" class="text-xs font-bold px-2.5 py-1 rounded-full bg-cyan-500/20 text-cyan-300">Шаг 1 из 6</span>
+          <span id="player-phase-badge" class="ml-2 text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300">РАБОТА</span>
+        </div>
+        <button id="btn-close-player" class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 transition">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
+        <div id="player-progress-bar" class="h-full bg-gradient-to-r from-cyan-400 to-emerald-400 transition-all duration-300" style="width: 0%"></div>
+      </div>
+
+      <!-- Exercise Visual & Info -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 items-center">
+        <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 flex flex-col items-center justify-center min-h-[200px] relative">
+          <div id="player-svg-container" class="w-44 h-36 flex items-center justify-center"></div>
+          <button id="btn-player-video" class="mt-2 flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-rose-500/20 hover:bg-rose-500/30 border border-rose-500/40 text-rose-300 text-xs font-bold transition">
+            <i data-lucide="youtube" class="w-4 h-4"></i>
+            <span>Видео техники</span>
+          </button>
+        </div>
+
+        <div class="space-y-3 text-center sm:text-left">
+          <h2 id="player-ex-name" class="text-xl sm:text-2xl font-black text-white leading-tight">Отжимания от пола</h2>
+          <p id="player-ex-tip" class="text-xs sm:text-sm text-slate-300 leading-relaxed"></p>
+
+          <!-- Timer / Reps Display -->
+          <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 flex flex-col items-center justify-center">
+            <div id="player-timer-display" class="text-4xl sm:text-5xl font-black tracking-tight text-cyan-400 tabular-nums">00:45</div>
+            <div id="player-target-label" class="text-xs font-semibold text-slate-400 mt-1">Выполняй в спокойном темпе</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Player Controls -->
+      <div class="flex flex-wrap items-center justify-center sm:justify-between gap-2.5 pt-2">
+        <div class="flex items-center gap-2">
+          <button id="btn-player-pause" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold text-xs sm:text-sm transition flex items-center gap-1.5">
+            <i data-lucide="pause" class="w-4 h-4"></i>
+            <span>Пауза</span>
+          </button>
+          <button id="btn-player-add15" class="px-3.5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-cyan-300 font-bold text-xs sm:text-sm transition">
+            +15 сек
+          </button>
+        </div>
+        <button id="btn-player-next" class="flex-1 sm:flex-none px-6 py-3 rounded-xl bg-gradient-to-r from-emerald-500 to-cyan-500 hover:from-emerald-400 hover:to-cyan-400 text-slate-950 font-black text-sm transition flex items-center justify-center gap-2 shadow-lg shadow-emerald-500/20">
+          <span id="btn-player-next-text">Готово! Далее</span>
+          <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: YOUTUBE VIDEO PLAYER ==================== -->
+  <div id="video-modal" class="fixed inset-0 z-[60] hidden bg-slate-950/90 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-2xl glass-card rounded-2xl p-4 sm:p-5 space-y-4 border border-slate-700">
+      <div class="flex items-center justify-between">
+        <h3 id="video-modal-title" class="text-base font-extrabold text-white">Техника упражнения</h3>
+        <button id="btn-close-video" class="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div class="relative w-full aspect-video bg-black rounded-xl overflow-hidden border border-slate-800">
+        <iframe id="video-iframe" class="w-full h-full" src="" title="YouTube video" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+      </div>
+      <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400">
+        <span>Если встроенный плеер не загрузился, открой видео напрямую:</span>
+        <a id="video-external-link" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-bold transition">
+          <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+          <span>Открыть на YouTube</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: RESET CONFIRMATION ==================== -->
+  <div id="confirm-modal" class="fixed inset-0 z-[70] hidden bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-sm glass-card rounded-2xl p-5 space-y-4 border border-rose-500/40">
+      <h3 class="text-base font-extrabold text-white">Сбросить весь прогресс?</h3>
+      <p class="text-xs text-slate-300">Уровень, XP, серия, достижения и история замеров будут удалены. Рекомендуем сначала скачать JSON-бэкап.</p>
+      <div class="flex items-center justify-end gap-2">
+        <button id="btn-cancel-reset" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold">Отмена</button>
+        <button id="btn-do-reset" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold">Да, сбросить</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast" class="fixed bottom-5 right-5 z-[80] hidden max-w-sm px-4 py-3 rounded-xl bg-slate-800 border border-cyan-500/50 text-white text-xs sm:text-sm font-semibold shadow-2xl transition-all"></div>
+
+  <script>
+    // ==================== 1. EXERCISE DATABASE WITH REAL YOUTUBE VIDEOS & SVG ANIMATIONS ====================
+    const EXERCISES = [
+      {
+        id: 'cat_cow',
+        name: 'Кошка-Корова (Разминка спины)',
+        category: 'posture',
+        stat: 'posture',
+        type: 'time',
+        baseVal: 40,
+        tier: 1,
+        muscles: 'Поясница · Грудной отдел',
+        tip: 'Снимает зажим после ПК. На вдохе мягко прогнись, на выдохе округли спину вверх.',
+        videoId: 'DzMj_xJ3syc',
+        videoStart: 8,
+        anim: 'catcow'
+      },
+      {
+        id: 'neck_posture',
+        name: 'Раскрытие плеч и шеи',
+        category: 'posture',
+        stat: 'posture',
+        type: 'time',
+        baseVal: 40,
+        tier: 1,
+        muscles: 'Шея · Плечи · Осанка',
+        tip: 'Своди лопатки назад и вниз, плавно наклоняй голову к плечам без рывков.',
+        videoId: 'r0hu4rDm_NM',
+        videoStart: 3,
+        anim: 'neck'
+      },
+      {
+        id: 'superman',
+        name: 'Лодочка (Укрепление спины)',
+        category: 'posture',
+        stat: 'posture',
+        type: 'reps',
+        baseVal: 12,
+        tier: 1,
+        muscles: 'Разгибатели спины · Задние дельты',
+        tip: 'Лёжа на животе, отрывай грудь и ноги на 10–15 см, сводя лопатки. Шея смотрит в пол!',
+        videoId: 'PtKYrIOj16Q',
+        videoStart: 2,
+        anim: 'superman'
+      },
+      {
+        id: 'pushups',
+        name: 'Классические отжимания',
+        category: 'upper',
+        stat: 'upper',
+        type: 'reps',
+        baseVal: 12,
+        tier: 1,
+        muscles: 'Грудь · Трицепс · Плечи',
+        tip: 'Тело — прямая линия, локти под 45° к корпусу. Не проваливай поясницу!',
+        videoId: 'VJx7Ql80ec8',
+        videoStart: 22,
+        anim: 'pushup'
+      },
+      {
+        id: 'wide_pushups',
+        name: 'Широкие отжимания',
+        category: 'upper',
+        stat: 'upper',
+        type: 'reps',
+        baseVal: 10,
+        tier: 1,
+        muscles: 'Внешняя часть груди · Плечи',
+        tip: 'Руки шире плеч на 15–20 см. Опускайся медленно (2 сек), мощно выжимай вверх.',
+        videoId: 'VJx7Ql80ec8',
+        videoStart: 48,
+        anim: 'pushup'
+      },
+      {
+        id: 'tricep_dips',
+        name: 'Обратные отжимания от дивана',
+        category: 'upper',
+        stat: 'upper',
+        type: 'reps',
+        baseVal: 12,
+        tier: 1,
+        muscles: 'Трицепс · Передние дельты',
+        tip: 'Сядь на край дивана, упрись руками и опускай таз вдоль края, сгибая локти строго назад.',
+        videoId: 'OSWanefT124',
+        videoStart: 12,
+        anim: 'dips'
+      },
+      {
+        id: 'diamond_pushups',
+        name: 'Алмазные отжимания',
+        category: 'upper',
+        stat: 'upper',
+        type: 'reps',
+        baseVal: 8,
+        tier: 3,
+        muscles: 'Трицепс · Внутренняя грудь',
+        tip: 'Большие и указательные пальцы образуют ромб под грудью. Локти идут вдоль тела.',
+        videoId: 'oIJhxQP7epI',
+        videoStart: 2,
+        anim: 'pushup'
+      },
+      {
+        id: 'pike_pushups',
+        name: 'Пайк-отжимания (Домиком)',
+        category: 'upper',
+        stat: 'upper',
+        type: 'reps',
+        baseVal: 8,
+        tier: 2,
+        muscles: 'Передние и средние дельты (Плечи)',
+        tip: 'Подними таз вверх углом «домик», опускай макушку к полу перед руками. Строит широкие плечи!',
+        videoId: '5ih13epaoic',
+        videoStart: 3,
+        anim: 'pike'
+      },
+      {
+        id: 'squats',
+        name: 'Глубокие приседания',
+        category: 'legs',
+        stat: 'legs',
+        type: 'reps',
+        baseVal: 16,
+        tier: 1,
+        muscles: 'Квадрицепсы · Ягодицы',
+        tip: 'Пятки не отрывать, колени смотрят в сторону носков, спина ровная.',
+        videoId: '51xwwaA5BnQ',
+        videoStart: 18,
+        anim: 'squat'
+      },
+      {
+        id: 'reverse_lunges',
+        name: 'Обратные выпады',
+        category: 'legs',
+        stat: 'legs',
+        type: 'reps',
+        baseVal: 14,
+        tier: 1,
+        muscles: 'Ноги · Ягодицы · Баланс',
+        tip: 'Шагай назад, а не вперёд — так колени в полной безопасности. Опора на переднюю пятку.',
+        videoId: 'd3xVz2ObWyg',
+        videoStart: 26,
+        anim: 'lunge'
+      },
+      {
+        id: 'bulgarian_squats',
+        name: 'Болгарские выпады (от дивана)',
+        category: 'legs',
+        stat: 'legs',
+        type: 'reps',
+        baseVal: 10,
+        tier: 2,
+        muscles: 'Масса ног · Квадрицепс · Ягодицы',
+        tip: 'Задняя нога на диване/стуле. Лучшее упражнение дома, чтобы реально раскачать ноги!',
+        videoId: 'p9EQJwwBU1o',
+        videoStart: 16,
+        anim: 'bulgarian'
+      },
+      {
+        id: 'glute_bridge',
+        name: 'Ягодичный мостик',
+        category: 'legs',
+        stat: 'legs',
+        type: 'reps',
+        baseVal: 16,
+        tier: 1,
+        muscles: 'Ягодицы · Задняя поверхность бедра · Поясница',
+        tip: 'Упирайся пятками, в верхней точке задержись на 1 сек и сожми ягодицы. Разгружает спину!',
+        videoId: 'RGKt7lcPgF4',
+        videoStart: 12,
+        anim: 'bridge'
+      },
+      {
+        id: 'calf_raises',
+        name: 'Подъёмы на носки (Икры)',
+        category: 'legs',
+        stat: 'legs',
+        type: 'reps',
+        baseVal: 22,
+        tier: 1,
+        muscles: 'Икроножные мышцы',
+        tip: 'Поднимайся максимально высоко с паузой в 1 сек. Можно делать на одной ноге на уровне 4+.',
+        videoId: 'vNyzslFOzEA',
+        videoStart: 10,
+        anim: 'calf'
+      },
+      {
+        id: 'dead_bug',
+        name: 'Мёртвый жук (Пресс без боли)',
+        category: 'core',
+        stat: 'core',
+        type: 'reps',
+        baseVal: 14,
+        tier: 1,
+        muscles: 'Глубокий пресс · Поперечная мышца',
+        tip: 'Поясница намертво прижата к полу! Опускай разноимённые руку и ногу на выдохе.',
+        videoId: 'QPTGyWN4dA8',
+        videoStart: 16,
+        anim: 'deadbug'
+      },
+      {
+        id: 'plank',
+        name: 'Планка на предплечьях',
+        category: 'core',
+        stat: 'core',
+        type: 'time',
+        baseVal: 40,
+        tier: 1,
+        muscles: 'Весь кор · Плечи · Пресс',
+        tip: 'Подкрути таз чуть вперёд, напряги пресс и ягодицы. Не провисай в пояснице.',
+        videoId: 'OL1vDZT9TGY',
+        videoStart: 2,
+        anim: 'plank'
+      },
+      {
+        id: 'mountain_climbers',
+        name: 'Скалолаз (Альпинист)',
+        category: 'core',
+        stat: 'core',
+        type: 'time',
+        baseVal: 35,
+        tier: 2,
+        muscles: 'Нижний пресс · Жиросжигание',
+        tip: 'В упоре лёжа быстро подтягивай колени к груди, удерживая таз на одном уровне.',
+        videoId: 'TvbWbYCG_is',
+        videoStart: 1,
+        anim: 'climber'
+      }
+    ];
+
+    const RANKS = [
+      { minLvl: 1, title: 'Страж Осанки' },
+      { minLvl: 3, title: 'Железный Кодер' },
+      { minLvl: 6, title: 'Бронзовый Атлет' },
+      { minLvl: 10, title: 'Серебряный Спартанец' },
+      { minLvl: 15, title: 'Золотой Титан' },
+      { minLvl: 22, title: 'Легенда Калистеники' }
+    ];
+
+    const PERKS = [
+      { id: 'shield_pack', name: 'Щит от срыва (+1 🛡️)', desc: 'Автоматически спасёт серию тренировок, если пропустишь день.', cost: 40, repeatable: true },
+      { id: 'xp_boost', name: 'Эликсир Фокуса (+20% XP)', desc: 'Пассивный бонус +20% ко всему получаемому опыту навсегда.', cost: 120, repeatable: false },
+      { id: 'leg_master', name: 'Печать Титана Ног', desc: 'Открывает секретный бонус +15 🪙 за каждую тренировку ног.', cost: 90, repeatable: false },
+      { id: 'spartan_title', name: 'Титул «Стальной Офис»', desc: 'Элитный значок в профиле за победу над сидячим образом жизни.', cost: 75, repeatable: false }
+    ];
+
+    const ACHIEVEMENTS = [
+      { id: 'first_quest', name: 'Первый шаг', desc: 'Заверши 1 тренировку', icon: '🌱', check: s => s.history.length >= 1 },
+      { id: 'streak_3', name: 'В ритме', desc: 'Серия 3 дня/тренировки', icon: '🔥', check: s => s.rpg.streak >= 3 },
+      { id: 'pc_hero', name: 'Анти-Сутулость', desc: 'Сделай 3 разминки у ПК', icon: '🪑', check: s => s.history.filter(h => h.mode === 'pc_break').length >= 3 },
+      { id: 'leg_day', name: 'Железные ноги', desc: 'Уровень Ног 3+', icon: '🦵', check: s => s.rpg.stats.legs >= 3 },
+      { id: 'lvl_5', name: 'Пятый рубеж', desc: 'Достигни 5 уровня', icon: '⭐', check: s => s.rpg.level >= 5 },
+      { id: 'workouts_10', name: 'Ветеран дома', desc: '10 тренировок всего', icon: '🏆', check: s => s.history.length >= 10 },
+      { id: 'lazy_save', name: 'Хитрый ход', desc: 'Спаси день Ленивым квестом', icon: '⚡', check: s => s.history.some(h => h.mode === 'lazy') },
+      { id: 'measurer', name: 'Аналитик', desc: 'Добавь 2 замера тела', icon: '📊', check: s => s.measurements.length >= 2 }
+    ];
+
+    // ==================== 2. STATE & LOCAL PERSISTENCE ====================
+    const STORAGE_KEY = 'fit_rpg_state_v1';
+    const DEFAULT_STATE = {
+      profile: { height: 183, weight: 78.0, waist: 82, chest: 100, thigh: 56 },
+      rpg: {
+        level: 1, xp: 0, gold: 50, streak: 0, shields: 1,
+        stats: { upper: 1, legs: 1, core: 1, posture: 1 },
+        statXp: { upper: 0, legs: 0, core: 0, posture: 0 },
+        unlockedPerks: [],
+        soundEnabled: true,
+        lastWorkoutDate: null
+      },
+      settings: { difficulty: 'normal', activeMode: 'upper_posture', autoRotate: true, rotationIndex: 0 },
+      history: [],
+      measurements: [
+        { date: new Date().toISOString().slice(0, 10), weight: 78.0, waist: 82, chest: 100, thigh: 56 }
+      ]
+    };
+
+    let storageAvailable = false;
+    try {
+      const testKey = '__iron_quest_test__';
+      window.localStorage.setItem(testKey, '1');
+      window.localStorage.removeItem(testKey);
+      storageAvailable = true;
+    } catch (e) {
+      storageAvailable = false;
+    }
+
+    function mergeWithDefault(parsed) {
+      return {
+        ...JSON.parse(JSON.stringify(DEFAULT_STATE)),
+        ...parsed,
+        profile: { ...DEFAULT_STATE.profile, ...(parsed.profile || {}) },
+        rpg: {
+          ...DEFAULT_STATE.rpg,
+          ...(parsed.rpg || {}),
+          stats: { ...DEFAULT_STATE.rpg.stats, ...((parsed.rpg && parsed.rpg.stats) || {}) },
+          statXp: { ...DEFAULT_STATE.rpg.statXp, ...((parsed.rpg && parsed.rpg.statXp) || {}) }
+        },
+        settings: { ...DEFAULT_STATE.settings, ...(parsed.settings || {}) }
+      };
+    }
+
+    function loadState() {
+      try {
+        if (storageAvailable) {
+          const raw = window.localStorage.getItem(STORAGE_KEY);
+          if (raw) return mergeWithDefault(JSON.parse(raw));
+        }
+      } catch (e) {}
+      try {
+        if (window.name && window.name.startsWith('IRON_QUEST:')) {
+          const rawName = window.name.slice('IRON_QUEST:'.length);
+          return mergeWithDefault(JSON.parse(rawName));
+        }
+      } catch (e) {}
+      return JSON.parse(JSON.stringify(DEFAULT_STATE));
+    }
+
+    function saveState() {
+      const serialized = JSON.stringify(state);
+      try {
+        if (storageAvailable) {
+          window.localStorage.setItem(STORAGE_KEY, serialized);
+        }
+      } catch (e) {
+        storageAvailable = false;
+      }
+      try {
+        window.name = 'IRON_QUEST:' + serialized;
+      } catch (e) {}
+    }
+
+    let state = loadState();
+    let currentPlan = [];
+    let weightChartInstance = null;
+
+    // ==================== 3. WEB AUDIO SYNTHESIZER (NO EXTERNAL AUDIO FILES) ====================
+    let audioCtx = null;
+    function playTone(freq, duration = 0.12, type = 'sine', vol = 0.12) {
+      if (!state.rpg.soundEnabled) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + duration);
+      } catch (e) {}
+    }
+
+    function playLevelUpFanfare() {
+      playTone(523.25, 0.15, 'triangle', 0.15);
+      setTimeout(() => playTone(659.25, 0.15, 'triangle', 0.15), 140);
+      setTimeout(() => playTone(783.99, 0.25, 'triangle', 0.18), 280);
+      setTimeout(() => playTone(1046.5, 0.4, 'triangle', 0.2), 450);
+    }
+
+    // ==================== 4. ARTICULATED ATHLETIC SVG ANIMATION RENDERER ====================
+    function renderExerciseSVG(animType, sizeClass = 'w-28 h-24') {
+      const skin = '#f3b793';
+      const hair = '#1e293b';
+      const hoodie = '#7c3aed';
+      const hoodieHi = '#a78bfa';
+      const shorts = '#0f172a';
+      const shoe = '#f8fafc';
+      const floor = 'rgba(34, 211, 238, 0.14)';
+      const arrow = '#22d3ee';
+      let inner = '';
+
+      switch (animType) {
+        case 'pushup':
+          inner = `
+            <ellipse cx="95" cy="108" rx="68" ry="8" fill="${floor}"/>
+            <g class="anim-pushup-body">
+              <!-- Back leg & sneaker -->
+              <line x1="120" y1="74" x2="148" y2="94" stroke="${skin}" stroke-width="8" stroke-linecap="round"/>
+              <rect x="143" y="91" width="12" height="7" rx="3" fill="${shoe}"/>
+              <!-- Shorts & Hoodie torso -->
+              <path d="M 96 62 L 122 70 L 116 80 L 90 72 Z" fill="${shorts}"/>
+              <path d="M 58 46 Q 76 42 102 60 L 92 74 Q 68 62 54 58 Z" fill="${hoodie}" stroke="${hoodieHi}" stroke-width="1.5"/>
+              <!-- Head & Hair -->
+              <circle cx="50" cy="40" r="11" fill="${skin}"/>
+              <path d="M 40 36 Q 48 24 61 32 Q 56 38 40 36 Z" fill="${hair}"/>
+              <circle cx="46" cy="40" r="1.4" fill="#0f172a"/>
+              <!-- Supporting arm -->
+              <path d="M 66 56 L 62 78 L 62 103" fill="none" stroke="${hoodieHi}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+              <ellipse cx="62" cy="105" rx="7" ry="3" fill="${skin}"/>
+            </g>
+            <!-- Motion guide arrow -->
+            <path d="M 28 45 L 28 72 M 23 66 L 28 73 L 33 66" fill="none" stroke="${arrow}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>`;
+          break;
+
+        case 'pike':
+          inner = `
+            <ellipse cx="95" cy="108" rx="64" ry="8" fill="${floor}"/>
+            <!-- Legs fixed on toes -->
+            <line x1="94" y1="32" x2="136" y2="102" stroke="${skin}" stroke-width="8" stroke-linecap="round"/>
+            <path d="M 86 30 L 104 34 L 108 50 L 90 46 Z" fill="${shorts}"/>
+            <rect x="132" y="99" width="12" height="7" rx="3" fill="${shoe}"/>
+            <g class="anim-pike-body">
+              <path d="M 92 32 L 64 72 L 74 78 L 100 44 Z" fill="${hoodie}" stroke="${hoodieHi}" stroke-width="1.5"/>
+              <circle cx="58" cy="76" r="10" fill="${skin}"/>
+              <path d="M 48 74 Q 55 62 67 70 Z" fill="${hair}"/>
+              <path d="M 70 72 L 54 103" fill="none" stroke="${hoodieHi}" stroke-width="7" stroke-linecap="round"/>
+              <ellipse cx="53" cy="105" rx="6" ry="3" fill="${skin}"/>
+            </g>
+            <path d="M 32 64 L 32 90 M 27 84 L 32 91 L 37 84" fill="none" stroke="${arrow}" stroke-width="2.5" stroke-linecap="round"/>`;
+          break;
+
+        case 'dips':
+          inner = `
+            <ellipse cx="95" cy="108" rx="64" ry="8" fill="${floor}"/>
+            <!-- Sofa/Bench -->
+            <rect x="24" y="64" width="38" height="42" rx="5" fill="#1e293b" stroke="#334155" stroke-width="2"/>
+            <rect x="22" y="60" width="42" height="10" rx="4" fill="#334155"/>
+            <!-- Legs extended -->
+            <line x1="88" y1="84" x2="146" y2="102" stroke="${skin}" stroke-width="8" stroke-linecap="round"/>
+            <rect x="142" y="96" width="10" height="9" rx="3" fill="${shoe}"/>
+            <g class="anim-dips-body">
+              <path d="M 68 48 L 84 48 L 90 80 L 72 80 Z" fill="${hoodie}" stroke="${hoodieHi}" stroke-width="1.5"/>
+              <path d="M 72 78 L 92 78 L 96 90 L 76 90 Z" fill="${shorts}"/>
+              <circle cx="78" cy="34" r="10" fill="${skin}"/>
+              <path d="M 68 30 Q 78 19 88 29 Z" fill="${hair}"/>
+              <path d="M 70 52 L 54 62 L 58 64" fill="none" stroke="${hoodieHi}" stroke-width="6.5" stroke-linecap="round"/>
+            </g>
+            <path d="M 116 48 L 116 74 M 111 68 L 116 75 L 121 68" fill="none" stroke="${arrow}" stroke-width="2.5" stroke-linecap="round"/>`;
+          break;
+
+        case 'squat':
+          inner = `
+            <ellipse cx="95" cy="109" rx="46" ry="7" fill="${floor}"/>
+            <!-- Fixed feet & shins -->
+            <line x1="86" y1="82" x2="82" y2="105" stroke="${skin}" stroke-width="8" stroke-linecap="round"/>
+            <line x1="106" y1="82" x2="108" y2="105" stroke="${skin}" stroke-width="8" stroke-linecap="round"/>
+            <rect x="74" y="102" width="14" height="7" rx="3" fill="${shoe}"/>
+            <rect x="102" y="102" width="14" height="7" rx="3" fill="${shoe}"/>
+            <g class="anim-squat-torso">
+              <!-- Thighs & shorts -->
+              <path d="M 80 62 L 108 62 L 110 82 L 78 82 Z" fill="${shorts}"/>
+              <!-- Torso -->
+              <rect x="82" y="34" width="24" height="30" rx="8" fill="${hoodie}" stroke="${hoodieHi}" stroke-width="1.5"/>
+              <!-- Head -->
+              <circle cx="94" cy="21" r="10" fill="${skin}"/>
+              <path d="M 84 18 Q 94 7 104 17 Z" fill="${hair}"/>
+              <!-- Arms swing forward on squat -->
+              <g class="anim-squat-arms">
+                <line x1="94" y1="44" x2="66" y2="58" stroke="${hoodieHi}" stroke-width="6.5" stroke-linecap="round"/>
+              </g>
+            </g>
+            <path d="M 136 38 L 136 68 M 131 62 L 136 69 L 141 62" fill="none" stroke="${arrow}" stroke-width="2.5" stroke-linecap="round"/>`;
+          break;
+
+        case 'lunge':
+          inner = `
+            <ellipse cx="95" cy="109" rx="58" ry="7" fill="${floor}"/>
+            <g class="anim-lunge-body">
+              <!-- Front leg -->
+              <polyline points="86,68 62,74 62,104" fill="none" stroke="${skin}" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+              <rect x="52" y="101" width="15" height="7" rx="3" fill="${shoe}"/>
+              <!-- Back leg -->
+              <polyline points="96,68 122,86 134,104" fill="none" stroke="${skin}" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+              <rect x="130" y="101" width="13" height="7" rx="3" fill="${shoe}"/>
+              <!-- Shorts & Torso -->
+              <path d="M 80 58 L 102 58 L 104 74 L 78 74 Z" fill="${shorts}"/>
+              <rect x="80" y="30" width="22" height="30" rx="7" fill="${hoodie}" stroke="${hoodieHi}" stroke-width="1.5"/>
+              <circle cx="91" cy="18" r="9.5" fill="${skin}"/>
+              <path d="M 81 15 Q 91 5 101 15 Z" fill="${hair}"/>
+            </g>
+            <path d="M 34 45 L 34 75 M 29 69 L 34 76 L 39 69" fill="none" stroke="${arrow}" stroke-width="2.5" stroke-linecap="round"/>`;
+          break;
+
+        case 'bulgarian':
+          inner = `
+            <ellipse cx="95" cy="109" rx="64" ry="7" fill="${floor}"/>
+            <!-- Sofa/Chair for rear foot -->
+            <rect x="128" y="72" width="32" height="34" rx="5" fill="#1e293b" stroke="#334155" stroke-width="2"/>
+            <g class="anim-lunge-body">
+              <polyline points="82,66 56,74 56,104" fill="none" stroke="${skin}" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+              <rect x="46" y="101" width="15" height="7" rx="3" fill="${shoe}"/>
+              <polyline points="94,66 116,80 134,72" fill="none" stroke="${skin}" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M 76 56 L 98 56 L 100 72 L 74 72 Z" fill="${shorts}"/>
+              <rect x="76" y="28" width="22" height="30" rx="7" fill="${hoodie}" stroke="${hoodieHi}" stroke-width="1.5"/>
+              <circle cx="87" cy="16" r="9.5" fill="${skin}"/>
+              <path d="M 77 13 Q 87 3 97 13 Z" fill="${hair}"/>
+            </g>
+            <path d="M 28 45 L 28 75 M 23 69 L 28 76 L 33 69" fill="none" stroke="${arrow}" stroke-width="2.5" stroke-linecap="round"/>`;
+          break;
+
+        case 'bridge':
+          inner = `
+            <ellipse cx="95" cy="107" rx="68" ry="7" fill="${floor}"/>
+            <!-- Head & Shoulders on floor -->
+            <circle cx="38" cy="90" r="10" fill="${skin}"/>
+            <path d="M 29 88 Q 34 76 47 84 Z" fill="${hair}"/>
+            <!-- Fixed feet -->
+            <line x1="128" y1="74" x2="144" y2="102" stroke="${skin}" stroke-width="8" stroke-linecap="round"/>
+            <rect x="140" y="99" width="14" height="7" rx="3" fill="${shoe}"/>
+            <g class="anim-bridge-hips">
+              <path d="M 48 88 L 96 68 L 102 82 L 54 98 Z" fill="${hoodie}" stroke="${hoodieHi}" stroke-width="1.5"/>
+              <path d="M 94 68 L 128 70 L 126 84 L 94 82 Z" fill="${shorts}"/>
+            </g>
+            <path d="M 98 54 L 98 32 M 93 38 L 98 31 L 103 38" fill="none" stroke="${arrow}" stroke-width="2.5" stroke-linecap="round"/>`;
+          break;
+
+        case 'calf':
+          inner = `
+            <ellipse cx="95" cy="109" rx="38" ry="6" fill="${floor}"/>
+            <g class="anim-calf-up">
+              <line x1="87" y1="68" x2="85" y2="102" stroke="${skin}" stroke-width="7.5" stroke-linecap="round"/>
+              <line x1="103" y1="68" x2="105" y2="102" stroke="${skin}" stroke-width="7.5" stroke-linecap="round"/>
+              <rect x="78" y="99" width="13" height="7" rx="3" fill="${shoe}"/>
+              <rect x="99" y="99" width="13" height="7" rx="3" fill="${shoe}"/>
+              <path d="M 82 56 L 108 56 L 110 74 L 80 74 Z" fill="${shorts}"/>
+              <rect x="83" y="28" width="24" height="30" rx="7" fill="${hoodie}" stroke="${hoodieHi}" stroke-width="1.5"/>
+              <circle cx="95" cy="16" r="9.5" fill="${skin}"/>
+              <path d="M 85 13 Q 95 3 105 13 Z" fill="${hair}"/>
+            </g>
+            <path d="M 134 95 L 134 72 M 129 78 L 134 71 L 139 78" fill="none" stroke="${arrow}" stroke-width="2.5" stroke-linecap="round"/>`;
+          break;
+
+        case 'plank':
+          inner = `
+            <ellipse cx="95" cy="106" rx="68" ry="7" fill="${floor}"/>
+            <g class="anim-plank-breathe">
+              <line x1="118" y1="78" x2="152" y2="96" stroke="${skin}" stroke-width="8" stroke-linecap="round"/>
+              <rect x="148" y="92" width="12" height="7" rx="3" fill="${shoe}"/>
+              <path d="M 96 70 L 122 74 L 118 84 L 92 80 Z" fill="${shorts}"/>
+              <path d="M 52 62 L 98 68 L 94 82 L 50 76 Z" fill="${hoodie}" stroke="${hoodieHi}" stroke-width="1.5"/>
+              <circle cx="42" cy="60" r="10" fill="${skin}"/>
+              <path d="M 32 56 Q 41 44 52 54 Z" fill="${hair}"/>
+              <!-- Forearms on floor -->
+              <polyline points="56,74 54,96 72,96" fill="none" stroke="${hoodieHi}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+            </g>
+            <text x="95" y="48" text-anchor="middle" fill="${arrow}" font-size="10" font-weight="bold">КОР НАПРЯЖЁН</text>`;
+          break;
+
+        case 'climber':
+          inner = `
+            <ellipse cx="95" cy="107" rx="68" ry="7" fill="${floor}"/>
+            <path d="M 52 54 L 106 66 L 100 80 L 48 68 Z" fill="${hoodie}" stroke="${hoodieHi}" stroke-width="1.5"/>
+            <path d="M 98 64 L 122 70 L 118 82 L 94 78 Z" fill="${shorts}"/>
+            <circle cx="42" cy="48" r="10" fill="${skin}"/>
+            <path d="M 32 44 Q 42 32 52 42 Z" fill="${hair}"/>
+            <line x1="56" y1="66" x2="52" y2="100" stroke="${hoodieHi}" stroke-width="7" stroke-linecap="round"/>
+            <g class="anim-climber-l">
+              <line x1="116" y1="76" x2="148" y2="96" stroke="${skin}" stroke-width="7.5" stroke-linecap="round"/>
+              <rect x="144" y="93" width="11" height="6" rx="2" fill="${shoe}"/>
+            </g>
+            <g class="anim-climber-r">
+              <line x1="114" y1="78" x2="142" y2="98" stroke="#e2a37d" stroke-width="7.5" stroke-linecap="round"/>
+              <rect x="138" y="95" width="11" height="6" rx="2" fill="${shoe}"/>
+            </g>`;
+          break;
+
+        case 'deadbug':
+          inner = `
+            <ellipse cx="95" cy="107" rx="68" ry="7" fill="${floor}"/>
+            <!-- Lying on back -->
+            <circle cx="42" cy="88" r="10" fill="${skin}"/>
+            <path d="M 32 88 Q 36 74 49 82 Z" fill="${hair}"/>
+            <path d="M 52 84 L 104 84 L 104 98 L 52 98 Z" fill="${hoodie}" stroke="${hoodieHi}" stroke-width="1.5"/>
+            <path d="M 102 84 L 122 84 L 122 98 L 102 98 Z" fill="${shorts}"/>
+            <!-- Animated opposite arm & leg -->
+            <line x1="76" y1="84" x2="76" y2="46" stroke="${hoodieHi}" stroke-width="7" stroke-linecap="round" class="anim-deadbug-arm"/>
+            <polyline points="118,86 118,54 146,54" fill="none" stroke="${skin}" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" class="anim-deadbug-leg"/>`;
+          break;
+
+        case 'catcow':
+          inner = `
+            <ellipse cx="95" cy="107" rx="64" ry="7" fill="${floor}"/>
+            <line x1="56" y1="74" x2="54" y2="101" stroke="${hoodieHi}" stroke-width="7" stroke-linecap="round"/>
+            <polyline points="126,74 126,101 144,101" fill="none" stroke="${skin}" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+            <g class="anim-cat">
+              <path d="M 54 66 Q 92 50 128 66 L 126 80 Q 92 66 56 80 Z" fill="${hoodie}" stroke="${hoodieHi}" stroke-width="1.5"/>
+              <circle cx="44" cy="68" r="10" fill="${skin}"/>
+              <path d="M 34 65 Q 43 53 54 62 Z" fill="${hair}"/>
+            </g>`;
+          break;
+
+        case 'superman':
+          inner = `
+            <ellipse cx="95" cy="106" rx="68" ry="7" fill="${floor}"/>
+            <g class="anim-superman">
+              <path d="M 30 66 L 62 78 L 116 80 L 154 64" fill="none" stroke="${hoodie}" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+              <line x1="116" y1="80" x2="154" y2="64" stroke="${skin}" stroke-width="8" stroke-linecap="round"/>
+              <line x1="30" y1="66" x2="62" y2="78" stroke="${hoodieHi}" stroke-width="7" stroke-linecap="round"/>
+              <circle cx="56" cy="70" r="9.5" fill="${skin}"/>
+              <path d="M 46 67 Q 55 56 66 65 Z" fill="${hair}"/>
+            </g>`;
+          break;
+
+        case 'neck':
+          inner = `
+            <ellipse cx="95" cy="108" rx="42" ry="6" fill="${floor}"/>
+            <rect x="75" y="56" width="40" height="46" rx="10" fill="${hoodie}" stroke="${hoodieHi}" stroke-width="1.5"/>
+            <line x1="75" y1="66" x2="62" y2="96" stroke="${hoodieHi}" stroke-width="7" stroke-linecap="round"/>
+            <line x1="115" y1="66" x2="128" y2="96" stroke="${hoodieHi}" stroke-width="7" stroke-linecap="round"/>
+            <g class="anim-neck-head">
+              <rect x="90" y="44" width="10" height="14" rx="4" fill="${skin}"/>
+              <circle cx="95" cy="32" r="13" fill="${skin}"/>
+              <path d="M 82 28 Q 95 14 108 27 Z" fill="${hair}"/>
+              <circle cx="91" cy="32" r="1.5" fill="#0f172a"/>
+              <circle cx="99" cy="32" r="1.5" fill="#0f172a"/>
+            </g>
+            <path d="M 66 26 Q 95 12 124 26" fill="none" stroke="${arrow}" stroke-width="2" stroke-dasharray="4 3"/>`;
+          break;
+      }
+      return `<svg viewBox="0 0 185 118" class="${sizeClass} select-none">${inner}</svg>`;
+    }
+
+    // ==================== 5. ADAPTIVE COURSE GENERATOR ====================
+    const ROTATION_CYCLE = [
+      { mode: 'upper_posture', label: 'День 1', sub: 'Верх + Осанка' },
+      { mode: 'legs_abs', label: 'День 2', sub: 'Ноги + Пресс' },
+      { mode: 'standard', label: 'День 3', sub: 'Всё тело' }
+    ];
+
+    function getXpNeeded(lvl) {
+      // ~2-3 workouts per level so progression feels earned and joints adapt safely
+      return 240 + (lvl - 1) * 90;
+    }
+
+    function getRankForLevel(lvl) {
+      let current = RANKS[0].title;
+      for (const r of RANKS) {
+        if (lvl >= r.minLvl) current = r.title;
+      }
+      return current;
+    }
+
+    function getRankSvg(lvl) {
+      if (lvl >= 10) {
+        return `<svg viewBox="0 0 36 36" class="w-7 h-7"><path d="M6 25 L9 12 L15 18 L18 9 L21 18 L27 12 L30 25 Z" fill="#f59e0b" stroke="#fde68a" stroke-width="1.8" stroke-linejoin="round"/><rect x="7" y="27" width="22" height="3.5" rx="1.5" fill="#fbbf24"/></svg>`;
+      }
+      if (lvl >= 6) {
+        return `<svg viewBox="0 0 36 36" class="w-7 h-7"><path d="M18 4 L29 10 V19 C29 26 24 30 18 33 C12 30 7 26 7 19 V10 Z" fill="#1e293b" stroke="#f59e0b" stroke-width="2.2"/><polygon points="18,10 20.5,15.5 26.5,16 22,20 23.5,26 18,22.8 12.5,26 14,20 9.5,16 15.5,15.5" fill="#fbbf24"/></svg>`;
+      }
+      if (lvl >= 3) {
+        return `<svg viewBox="0 0 36 36" class="w-7 h-7"><path d="M18 4 L29 9 V18 C29 25.5 24 30 18 33 C12 30 7 25.5 7 18 V9 Z" fill="#0f172a" stroke="#10b981" stroke-width="2.2"/><path d="M13 22 L23 12 M19 12 H23 V16" fill="none" stroke="#34d399" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+      }
+      return `<svg viewBox="0 0 36 36" class="w-7 h-7"><path d="M18 3 L30 8 V17 C30 25 24.5 30.5 18 33 C11.5 30.5 6 25 6 17 V8 Z" fill="#0f172a" stroke="#22d3ee" stroke-width="2.2"/><path d="M18 8 L24 11 V17 C24 21.5 21.5 25 18 27 C14.5 25 12 21.5 12 17 V11 Z" fill="#06b6d4" opacity="0.25"/><path d="M14 18 L17 21 L23 14" fill="none" stroke="#10b981" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+    }
+
+    function scaleExercise(ex) {
+      const lvl = state.rpg.level;
+      const diffMult = state.settings.difficulty === 'easy' ? 0.8 : state.settings.difficulty === 'hard' ? 1.25 : 1.0;
+      // Smooth 5% per level so workload grows sustainably without overloading joints
+      const lvlMult = 1 + Math.min(lvl - 1, 14) * 0.05;
+      const val = Math.max(ex.type === 'time' ? 20 : 6, Math.round(ex.baseVal * diffMult * lvlMult));
+      const sets = state.settings.activeMode === 'lazy' || state.settings.activeMode === 'pc_break' ? 1 : (lvl >= 5 ? 3 : 2);
+      return { ...ex, targetVal: val, sets };
+    }
+
+    function generateWorkoutPlan(shuffle = false) {
+      const mode = state.settings.activeMode;
+      const lvl = state.rpg.level;
+      const maxTier = lvl >= 6 ? 3 : lvl >= 3 ? 2 : 1;
+
+      const pick = (cat, count) => {
+        let pool = EXERCISES.filter(e => e.category === cat && e.tier <= maxTier);
+        if (shuffle) pool = [...pool].sort(() => Math.random() - 0.5);
+        return pool.slice(0, count);
+      };
+
+      let list = [];
+      if (mode === 'standard') {
+        list = [...pick('posture', 1), ...pick('upper', 2), ...pick('legs', 2), ...pick('core', 1)];
+      } else if (mode === 'legs_abs') {
+        list = [...pick('posture', 1), ...pick('legs', 3), ...pick('core', 2)];
+      } else if (mode === 'upper_posture') {
+        list = [...pick('posture', 2), ...pick('upper', 3), ...pick('core', 1)];
+      } else if (mode === 'lazy') {
+        list = [
+          EXERCISES.find(e => e.id === 'cat_cow'),
+          EXERCISES.find(e => e.id === 'squats'),
+          EXERCISES.find(e => e.id === 'pushups')
+        ];
+      } else if (mode === 'pc_break') {
+        list = [
+          EXERCISES.find(e => e.id === 'neck_posture'),
+          EXERCISES.find(e => e.id === 'cat_cow'),
+          EXERCISES.find(e => e.id === 'glute_bridge')
+        ];
+      }
+      currentPlan = list.map(scaleExercise);
+      renderWorkoutPlan();
+    }
+
+    function getModeMeta(mode) {
+      const diffMult = state.settings.difficulty === 'hard' ? 1.25 : 1.0;
+      const meta = {
+        standard: { title: 'Сбалансированный курс (Всё тело + Осанка)', time: '~18 мин', xp: 120, gold: 25 },
+        legs_abs: { title: 'Усиленный курс: Сильные Ноги + Пресс', time: '~18 мин', xp: 135, gold: 30 },
+        upper_posture: { title: 'Курс: Грудь, Плечи, Руки + Осанка', time: '~18 мин', xp: 130, gold: 28 },
+        lazy: { title: 'Ленивый мини-квест (Сохраняет серию!)', time: '~5 мин', xp: 45, gold: 10 },
+        pc_break: { title: 'Разминка у ПК (Шея, Спина, Поясница)', time: '~2 мин', xp: 35, gold: 10 }
+      }[mode];
+      const hasBoost = state.rpg.unlockedPerks.includes('xp_boost');
+      const finalXp = Math.round(meta.xp * diffMult * (hasBoost ? 1.2 : 1));
+      const legBonus = (mode === 'legs_abs' && state.rpg.unlockedPerks.includes('leg_master')) ? 15 : 0;
+      return { ...meta, finalXp, finalGold: meta.gold + legBonus };
+    }
+
+    // ==================== 6. UI RENDERERS ====================
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => el.classList.add('hidden'), 3200);
+    }
+
+    function updateHUD() {
+      const r = state.rpg;
+      const needed = getXpNeeded(r.level);
+      const pct = Math.min(100, Math.round((r.xp / needed) * 100));
+
+      document.getElementById('hud-level').textContent = r.level;
+      document.getElementById('hud-rank').textContent = getRankForLevel(r.level);
+      document.getElementById('hud-xp-bar').style.width = `${pct}%`;
+      document.getElementById('hud-xp-text').textContent = `${r.xp} / ${needed} XP`;
+      document.getElementById('hud-streak').textContent = r.streak;
+      document.getElementById('hud-shields').textContent = r.shields;
+      document.getElementById('hud-gold').textContent = r.gold;
+      document.getElementById('shop-gold').textContent = r.gold;
+
+      const avatarEl = document.getElementById('hud-avatar-icon');
+      if (avatarEl) avatarEl.innerHTML = getRankSvg(r.level);
+
+      const tierName = r.level >= 10 ? 'Этап 4: Спартанец' : r.level >= 6 ? 'Этап 3: Сила и Рельеф' : r.level >= 3 ? 'Этап 2: Укрепление' : 'Этап 1: База и Осанка';
+      document.getElementById('course-tier-badge').textContent = tierName;
+      renderRotationAndRoadmap();
+
+      const backupBtn = document.getElementById('btn-quick-backup');
+      if (backupBtn) {
+        if (storageAvailable) {
+          backupBtn.className = 'hidden sm:flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/30 text-emerald-300 text-xs font-semibold transition';
+          backupBtn.innerHTML = '<i data-lucide="hard-drive" class="w-3.5 h-3.5"></i><span>Сохранено локально</span>';
+        } else {
+          backupBtn.className = 'hidden sm:flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 text-amber-300 text-xs font-semibold transition';
+          backupBtn.innerHTML = '<i data-lucide="alert-triangle" class="w-3.5 h-3.5"></i><span>Бэкап в JSON</span>';
+        }
+      }
+
+      const soundIcon = document.querySelector('#btn-sound-toggle i');
+      if (soundIcon) {
+        soundIcon.setAttribute('data-lucide', r.soundEnabled ? 'volume-2' : 'volume-x');
+      }
+      lucide.createIcons();
+    }
+
+    function renderRotationAndRoadmap() {
+      const rotEl = document.getElementById('rotation-days-ui');
+      const roadEl = document.getElementById('roadmap-stages-ui');
+      const toggleEl = document.getElementById('toggle-auto-rotate');
+      if (toggleEl) toggleEl.checked = !!state.settings.autoRotate;
+
+      if (rotEl) {
+        const idx = (state.settings.rotationIndex || 0) % ROTATION_CYCLE.length;
+        rotEl.innerHTML = ROTATION_CYCLE.map((d, i) => {
+          const active = i === idx;
+          return `
+            <button onclick="selectRotationDay(${i})" class="p-2 rounded-xl border text-center transition ${
+              active ? 'bg-cyan-500/20 border-cyan-400 text-white' : 'bg-slate-900/70 border-slate-800 text-slate-400 hover:border-slate-700'
+            }">
+              <div class="text-[11px] font-extrabold ${active ? 'text-cyan-300' : 'text-slate-300'}">${d.label}</div>
+              <div class="text-[10px] mt-0.5">${d.sub}</div>
+            </button>`;
+        }).join('');
+      }
+
+      if (roadEl) {
+        const lvl = state.rpg.level;
+        const stages = [
+          { range: 'Ур. 1–2', name: 'База и Осанка', desc: '2 подх., адаптация спины и суставов', active: lvl < 3 },
+          { range: 'Ур. 3–5', name: 'Укрепление', desc: 'Пайк, болгарские выпады, скалолаз', active: lvl >= 3 && lvl < 6 },
+          { range: 'Ур. 6–9', name: 'Рельеф (3 подх.)', desc: 'Алмазные отжимания, 3 подхода', active: lvl >= 6 && lvl < 10 },
+          { range: 'Ур. 10+', name: 'Спартанец', desc: 'Макс. объём и выносливость', active: lvl >= 10 }
+        ];
+        roadEl.innerHTML = stages.map(st => `
+          <div class="p-2 rounded-xl border ${st.active ? 'bg-purple-500/15 border-purple-400/70' : 'bg-slate-900/60 border-slate-800 opacity-75'}">
+            <div class="font-extrabold ${st.active ? 'text-purple-300' : 'text-slate-300'}">${st.range}</div>
+            <div class="font-bold text-white mt-0.5">${st.name}</div>
+            <div class="text-[10px] text-slate-400 mt-0.5 leading-tight">${st.desc}</div>
+          </div>`).join('');
+      }
+    }
+
+    window.selectRotationDay = function(idx) {
+      state.settings.rotationIndex = idx;
+      state.settings.activeMode = ROTATION_CYCLE[idx].mode;
+      saveState();
+      renderRotationAndRoadmap();
+      generateWorkoutPlan();
+    };
+
+    function renderWorkoutPlan() {
+      const mode = state.settings.activeMode;
+      const meta = getModeMeta(mode);
+      document.getElementById('plan-title').textContent = `План: ${meta.title}`;
+      document.getElementById('plan-meta').textContent = `${currentPlan.length} упр. · ${meta.time}`;
+      document.getElementById('plan-reward-preview').textContent = `+${meta.finalXp} XP · +${meta.finalGold} 🪙`;
+
+      // Highlight active mode button
+      document.querySelectorAll('.mode-btn').forEach(btn => {
+        const isActive = btn.dataset.mode === mode;
+        btn.className = `mode-btn p-2.5 rounded-xl border text-left transition ${
+          isActive
+            ? 'bg-cyan-500/15 border-cyan-400 shadow-md shadow-cyan-500/10'
+            : 'bg-slate-900/60 border-slate-800 hover:border-slate-700'
+        }`;
+      });
+
+      const grid = document.getElementById('workout-plan-grid');
+      grid.innerHTML = currentPlan.map((ex, idx) => `
+        <div class="glass-card rounded-2xl p-4 flex flex-col justify-between gap-3 hover:border-cyan-500/40 transition">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span class="text-[11px] font-bold text-cyan-400 uppercase">#${idx + 1} · ${ex.muscles}</span>
+              <h4 class="text-sm font-extrabold text-white mt-0.5">${ex.name}</h4>
+            </div>
+            <span class="shrink-0 text-xs font-extrabold px-2 py-1 rounded-lg bg-slate-800 text-emerald-300 border border-slate-700">
+              ${ex.sets} × ${ex.targetVal}${ex.type === 'time' ? ' сек' : ' повт.'}
+            </span>
+          </div>
+          <div class="bg-slate-900/80 rounded-xl py-2 flex items-center justify-center border border-slate-800/80">
+            ${renderExerciseSVG(ex.anim, 'w-28 h-20')}
+          </div>
+          <p class="text-xs text-slate-400 leading-relaxed">${ex.tip}</p>
+          <div class="flex items-center justify-between pt-2 border-t border-slate-800/80">
+            <span class="text-[11px] font-semibold text-amber-400">+${ex.sets * 10} XP навык</span>
+            <button onclick="openVideoModal('${ex.videoId}', '${ex.name.replace(/'/g, "\\'")}', ${ex.videoStart || 0})" class="inline-flex items-center gap-1 text-xs font-bold text-rose-400 hover:text-rose-300 transition">
+              <i data-lucide="play-circle" class="w-3.5 h-3.5"></i>
+              <span>Видео</span>
+            </button>
+          </div>
+        </div>
+      `).join('');
+      lucide.createIcons();
+    }
+
+    function renderRPGTab() {
+      const statsCfg = [
+        { key: 'upper', label: 'Грудь, Плечи и Руки (Сила)', color: 'bg-rose-500' },
+        { key: 'legs', label: 'Ноги и Ягодицы (Мощь)', color: 'bg-cyan-500' },
+        { key: 'core', label: 'Пресс и Кор (Стойкость)', color: 'bg-amber-500' },
+        { key: 'posture', label: 'Спина и Шея ПК (Ловкость)', color: 'bg-emerald-500' }
+      ];
+
+      document.getElementById('rpg-stats-bars').innerHTML = statsCfg.map(st => {
+        const lvl = state.rpg.stats[st.key] || 1;
+        const xp = state.rpg.statXp[st.key] || 0;
+        const need = 50 + (lvl - 1) * 30;
+        const pct = Math.min(100, Math.round((xp / need) * 100));
+        return `
+          <div>
+            <div class="flex justify-between text-xs font-bold mb-1">
+              <span class="text-slate-200">${st.label}</span>
+              <span class="text-cyan-300">Ур. ${lvl}</span>
+            </div>
+            <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
+              <div class="h-full ${st.color} rounded-full transition-all duration-500" style="width:${pct}%"></div>
+            </div>
+          </div>`;
+      }).join('');
+
+      document.getElementById('rpg-title-badge').textContent = state.rpg.unlockedPerks.includes('spartan_title')
+        ? 'Стальной Офис'
+        : getRankForLevel(state.rpg.level);
+
+      // Perk Shop
+      document.getElementById('perk-shop-grid').innerHTML = PERKS.map(p => {
+        const owned = !p.repeatable && state.rpg.unlockedPerks.includes(p.id);
+        const canBuy = state.rpg.gold >= p.cost && !owned;
+        return `
+          <div class="bg-slate-900/80 border ${owned ? 'border-emerald-500/40' : 'border-slate-800'} rounded-xl p-3.5 flex flex-col justify-between gap-3">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <h4 class="text-sm font-bold text-white">${p.name}</h4>
+                <span class="text-xs font-extrabold text-amber-400">${owned ? 'Куплено' : p.cost + ' 🪙'}</span>
+              </div>
+              <p class="text-xs text-slate-400 mt-1">${p.desc}</p>
+            </div>
+            <button onclick="buyPerk('${p.id}')" ${!canBuy ? 'disabled' : ''} class="w-full py-2 rounded-lg text-xs font-bold transition ${
+              owned ? 'bg-emerald-500/20 text-emerald-300 cursor-default'
+              : canBuy ? 'bg-amber-500 hover:bg-amber-400 text-slate-950'
+              : 'bg-slate-800 text-slate-500 cursor-not-allowed'
+            }">
+              ${owned ? 'Активно' : canBuy ? 'Купить плюшку' : 'Недостаточно золота'}
+            </button>
+          </div>`;
+      }).join('');
+
+      // Achievements
+      document.getElementById('achievements-grid').innerHTML = ACHIEVEMENTS.map(a => {
+        const unlocked = a.check(state);
+        return `
+          <div class="p-3 rounded-xl border text-center transition ${
+            unlocked ? 'bg-emerald-500/10 border-emerald-500/40' : 'bg-slate-900/60 border-slate-800 opacity-50 grayscale'
+          }">
+            <div class="text-2xl mb-1">${a.icon}</div>
+            <div class="text-xs font-bold text-white">${a.name}</div>
+            <div class="text-[11px] text-slate-400 mt-0.5">${a.desc}</div>
+          </div>`;
+      }).join('');
+    }
+
+    function renderProgressTab() {
+      const p = state.profile;
+      document.getElementById('input-weight').value = p.weight;
+      document.getElementById('input-waist').value = p.waist || '';
+      document.getElementById('input-chest').value = p.chest || '';
+      document.getElementById('input-thigh').value = p.thigh || '';
+      const bmi = (p.weight / ((p.height / 100) ** 2)).toFixed(1);
+      document.getElementById('bmi-value').textContent = bmi;
+
+      // History list
+      document.getElementById('history-count').textContent = `${state.history.length} тренировок`;
+      const histEl = document.getElementById('workout-history-list');
+      if (state.history.length === 0) {
+        histEl.innerHTML = `<div class="text-xs text-slate-400 py-6 text-center">Пока нет завершённых тренировок. Запусти первый квест!</div>`;
+      } else {
+        histEl.innerHTML = [...state.history].reverse().map(h => `
+          <div class="flex items-center justify-between p-3 rounded-xl bg-slate-900/80 border border-slate-800">
+            <div>
+              <div class="text-xs font-bold text-white">${h.title}</div>
+              <div class="text-[11px] text-slate-400">${h.date} · ${h.exercisesCount} упр.</div>
+            </div>
+            <span class="text-xs font-extrabold text-amber-400">+${h.xp} XP</span>
+          </div>`).join('');
+      }
+
+      // Chart.js
+      const ctx = document.getElementById('weightChart').getContext('2d');
+      if (weightChartInstance) weightChartInstance.destroy();
+      const labels = state.measurements.map(m => m.date);
+      const weights = state.measurements.map(m => m.weight);
+      const waists = state.measurements.map(m => m.waist || null);
+
+      weightChartInstance = new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels,
+          datasets: [
+            {
+              label: 'Вес (кг)',
+              data: weights,
+              borderColor: '#22d3ee',
+              backgroundColor: 'rgba(34, 211, 238, 0.12)',
+              tension: 0.35,
+              fill: true,
+              pointRadius: 4
+            },
+            {
+              label: 'Талия (см)',
+              data: waists,
+              borderColor: '#10b981',
+              borderDash: [4, 4],
+              tension: 0.35,
+              pointRadius: 3
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { labels: { color: '#cbd5e1', font: { size: 11 } } } },
+          scales: {
+            x: { ticks: { color: '#94a3b8', font: { size: 10 } }, grid: { color: 'rgba(51,65,85,0.3)' } },
+            y: { ticks: { color: '#94a3b8', font: { size: 10 } }, grid: { color: 'rgba(51,65,85,0.3)' } }
+          }
+        }
+      });
+    }
+
+    function renderLibraryTab(filter = 'all') {
+      const items = filter === 'all' ? EXERCISES : EXERCISES.filter(e => e.category === filter);
+      document.getElementById('library-grid').innerHTML = items.map(ex => `
+        <div class="glass-card rounded-2xl p-4 flex flex-col justify-between gap-3">
+          <div>
+            <span class="text-[11px] font-bold text-cyan-400 uppercase">${ex.muscles}</span>
+            <h4 class="text-sm font-extrabold text-white mt-0.5">${ex.name}</h4>
+          </div>
+          <div class="bg-slate-900/80 rounded-xl py-2 flex items-center justify-center border border-slate-800">
+            ${renderExerciseSVG(ex.anim, 'w-32 h-24')}
+          </div>
+          <p class="text-xs text-slate-300 leading-relaxed">${ex.tip}</p>
+          <button onclick="openVideoModal('${ex.videoId}', '${ex.name.replace(/'/g, "\\'")}', ${ex.videoStart || 0})" class="w-full py-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/30 text-rose-300 text-xs font-bold flex items-center justify-center gap-1.5 transition">
+            <i data-lucide="youtube" class="w-4 h-4"></i>
+            <span>Открыть видео техники</span>
+          </button>
+        </div>`).join('');
+      lucide.createIcons();
+    }
+
+    // ==================== 7. WORKOUT PLAYER & TIMER ENGINE ====================
+    let playerQueue = [];
+    let playerIdx = 0;
+    let playerTimer = null;
+    let playerSeconds = 0;
+    let playerPaused = false;
+
+    function startWorkoutPlayer() {
+      if (!currentPlan.length) return;
+      playerQueue = [];
+      currentPlan.forEach((ex, exIdx) => {
+        for (let s = 1; s <= ex.sets; s++) {
+          playerQueue.push({ phase: 'work', ex, setNum: s, totalSets: ex.sets });
+          const isLastAll = exIdx === currentPlan.length - 1 && s === ex.sets;
+          if (!isLastAll) {
+            const restSec = state.settings.activeMode === 'pc_break' ? 15 : 35;
+            playerQueue.push({ phase: 'rest', restSec, nextEx: s < ex.sets ? ex : currentPlan[exIdx + 1] });
+          }
+        }
+      });
+      playerIdx = 0;
+      playerPaused = false;
+      document.getElementById('player-modal').classList.remove('hidden');
+      playTone(660, 0.15, 'triangle');
+      loadPlayerStep();
+    }
+
+    function loadPlayerStep() {
+      clearInterval(playerTimer);
+      if (playerIdx >= playerQueue.length) {
+        finishWorkout();
+        return;
+      }
+      const step = playerQueue[playerIdx];
+      const pct = Math.round((playerIdx / playerQueue.length) * 100);
+      document.getElementById('player-progress-bar').style.width = `${pct}%`;
+      document.getElementById('player-step-badge').textContent = `Шаг ${playerIdx + 1} из ${playerQueue.length}`;
+
+      const phaseEl = document.getElementById('player-phase-badge');
+      const timerEl = document.getElementById('player-timer-display');
+      const targetEl = document.getElementById('player-target-label');
+      const nextBtnText = document.getElementById('btn-player-next-text');
+      const add15Btn = document.getElementById('btn-player-add15');
+
+      if (step.phase === 'work') {
+        const ex = step.ex;
+        phaseEl.textContent = `ПОДХОД ${step.setNum}/${step.totalSets}`;
+        phaseEl.className = 'ml-2 text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300';
+        document.getElementById('player-ex-name').textContent = ex.name;
+        document.getElementById('player-ex-tip').textContent = ex.tip;
+        document.getElementById('player-svg-container').innerHTML = renderExerciseSVG(ex.anim, 'w-40 h-32');
+        document.getElementById('btn-player-video').onclick = () => openVideoModal(ex.videoId, ex.name, ex.videoStart || 0);
+
+        if (ex.type === 'time') {
+          playerSeconds = ex.targetVal;
+          timerEl.className = 'text-4xl sm:text-5xl font-black text-cyan-400 tabular-nums';
+          targetEl.textContent = 'Держи позицию до сигнала';
+          add15Btn.classList.remove('hidden');
+          nextBtnText.textContent = 'Пропустить / Далее';
+          startCountdown(() => {
+            playTone(880, 0.25, 'triangle');
+            playerIdx++;
+            loadPlayerStep();
+          });
+        } else {
+          timerEl.textContent = `${ex.targetVal} повт.`;
+          timerEl.className = 'text-3xl sm:text-4xl font-black text-emerald-400';
+          targetEl.textContent = 'Выполни без спешки и нажми «Готово»';
+          add15Btn.classList.add('hidden');
+          nextBtnText.textContent = 'Готово! Далее';
+        }
+      } else {
+        phaseEl.textContent = 'ОТДЫХ';
+        phaseEl.className = 'ml-2 text-xs font-bold px-2.5 py-1 rounded-full bg-amber-500/20 text-amber-300';
+        document.getElementById('player-ex-name').textContent = `Следующее: ${step.nextEx.name}`;
+        document.getElementById('player-ex-tip').textContent = 'Восстанови дыхание, попей воды и подготовься.';
+        document.getElementById('player-svg-container').innerHTML = renderExerciseSVG(step.nextEx.anim, 'w-40 h-32');
+        document.getElementById('btn-player-video').onclick = () => openVideoModal(step.nextEx.videoId, step.nextEx.name, step.nextEx.videoStart || 0);
+
+        playerSeconds = step.restSec;
+        timerEl.className = 'text-4xl sm:text-5xl font-black text-amber-400 tabular-nums';
+        targetEl.textContent = 'Таймер отдыха';
+        add15Btn.classList.remove('hidden');
+        nextBtnText.textContent = 'Пропустить отдых';
+        startCountdown(() => {
+          playTone(784, 0.2, 'triangle');
+          playerIdx++;
+          loadPlayerStep();
+        });
+      }
+      lucide.createIcons();
+    }
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60).toString().padStart(2, '0');
+      const s = (sec % 60).toString().padStart(2, '0');
+      return `${m}:${s}`;
+    }
+
+    function startCountdown(onComplete) {
+      document.getElementById('player-timer-display').textContent = formatTime(playerSeconds);
+      clearInterval(playerTimer);
+      playerTimer = setInterval(() => {
+        if (playerPaused) return;
+        playerSeconds--;
+        document.getElementById('player-timer-display').textContent = formatTime(Math.max(0, playerSeconds));
+        if (playerSeconds <= 3 && playerSeconds > 0) playTone(520, 0.08, 'sine', 0.1);
+        if (playerSeconds <= 0) {
+          clearInterval(playerTimer);
+          onComplete();
+        }
+      }, 1000);
+    }
+
+    function finishWorkout() {
+      clearInterval(playerTimer);
+      document.getElementById('player-modal').classList.add('hidden');
+
+      const meta = getModeMeta(state.settings.activeMode);
+      const today = new Date().toISOString().slice(0, 10);
+
+      // Update Streak
+      if (state.rpg.lastWorkoutDate !== today) {
+        state.rpg.streak += 1;
+        state.rpg.lastWorkoutDate = today;
+        if (state.rpg.streak % 3 === 0) {
+          state.rpg.shields += 1;
+          showToast('🔥 Серия растёт! Получен бонус: +1 Щит от срыва 🛡️');
+        }
+      }
+
+      // Grant Stat XP
+      currentPlan.forEach(ex => {
+        const sKey = ex.stat;
+        state.rpg.statXp[sKey] = (state.rpg.statXp[sKey] || 0) + ex.sets * 10;
+        const sLvl = state.rpg.stats[sKey] || 1;
+        const need = 50 + (sLvl - 1) * 30;
+        if (state.rpg.statXp[sKey] >= need) {
+          state.rpg.statXp[sKey] -= need;
+          state.rpg.stats[sKey] = sLvl + 1;
+        }
+      });
+
+      // Grant Hero XP & Check Level Up
+      const oldLvl = state.rpg.level;
+      addHeroXP(meta.finalXp);
+      state.rpg.gold += meta.finalGold;
+
+      state.history.push({
+        date: today,
+        mode: state.settings.activeMode,
+        title: meta.title,
+        exercisesCount: currentPlan.length,
+        xp: meta.finalXp
+      });
+
+      if (state.settings.autoRotate && ['standard', 'legs_abs', 'upper_posture'].includes(state.settings.activeMode)) {
+        state.settings.rotationIndex = ((state.settings.rotationIndex || 0) + 1) % ROTATION_CYCLE.length;
+        state.settings.activeMode = ROTATION_CYCLE[state.settings.rotationIndex].mode;
+      }
+
+      saveState();
+      updateHUD();
+      generateWorkoutPlan();
+      renderRPGTab();
+      renderProgressTab();
+
+      if (typeof confetti === 'function') {
+        confetti({ particleCount: 90, spread: 70, origin: { y: 0.6 } });
+      }
+      playLevelUpFanfare();
+
+      if (state.rpg.level > oldLvl) {
+        showToast(`🎉 НОВЫЙ УРОВЕНЬ ${state.rpg.level}! +${meta.finalXp} XP и +${meta.finalGold} 🪙`);
+      } else {
+        showToast(`✅ Квест выполнен! +${meta.finalXp} XP и +${meta.finalGold} 🪙`);
+      }
+    }
+
+    function addHeroXP(amount) {
+      state.rpg.xp += amount;
+      while (state.rpg.xp >= getXpNeeded(state.rpg.level)) {
+        state.rpg.xp -= getXpNeeded(state.rpg.level);
+        state.rpg.level += 1;
+      }
+    }
+
+    // ==================== 8. INTERACTIONS & MODALS ====================
+    window.openVideoModal = function(videoId, title, startSec = 0) {
+      document.getElementById('video-modal-title').textContent = title;
+      const startParam = startSec > 0 ? `start=${startSec}&` : '';
+      const timeHash = startSec > 0 ? `&t=${startSec}s` : '';
+      document.getElementById('video-iframe').src = `https://www.youtube.com/embed/${videoId}?${startParam}rel=0`;
+      document.getElementById('video-external-link').href = `https://www.youtube.com/watch?v=${videoId}${timeHash}`;
+      document.getElementById('video-modal').classList.remove('hidden');
+    };
+
+    window.buyPerk = function(perkId) {
+      const perk = PERKS.find(p => p.id === perkId);
+      if (!perk || state.rpg.gold < perk.cost) return;
+      if (!perk.repeatable && state.rpg.unlockedPerks.includes(perkId)) return;
+
+      state.rpg.gold -= perk.cost;
+      if (perkId === 'shield_pack') {
+        state.rpg.shields += 1;
+      } else {
+        state.rpg.unlockedPerks.push(perkId);
+      }
+      saveState();
+      updateHUD();
+      renderRPGTab();
+      playTone(880, 0.15, 'triangle');
+      showToast(`🎁 Плюшка активирована: ${perk.name}`);
+    };
+
+    // Tab switching
+    document.querySelectorAll('.nav-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        const target = tab.dataset.tab;
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+        document.getElementById(`tab-${target}`).classList.remove('hidden');
+
+        document.querySelectorAll('.nav-tab').forEach(t => {
+          t.className = t === tab
+            ? 'nav-tab flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition bg-cyan-500 text-slate-950'
+            : 'nav-tab flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition bg-slate-800/70 text-slate-300 hover:bg-slate-800';
+        });
+
+        if (target === 'rpg') renderRPGTab();
+        if (target === 'progress') renderProgressTab();
+        if (target === 'library') renderLibraryTab();
+      });
+    });
+
+    // Mode & Difficulty listeners
+    document.querySelectorAll('.mode-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.settings.activeMode = btn.dataset.mode;
+        saveState();
+        generateWorkoutPlan();
+      });
+    });
+
+    document.getElementById('select-difficulty').value = state.settings.difficulty;
+    document.getElementById('select-difficulty').addEventListener('change', (e) => {
+      state.settings.difficulty = e.target.value;
+      saveState();
+      generateWorkoutPlan();
+    });
+
+    document.getElementById('toggle-auto-rotate').addEventListener('change', (e) => {
+      state.settings.autoRotate = e.target.checked;
+      saveState();
+      showToast(state.settings.autoRotate ? '📅 Авто-смена дней включена' : '📅 Авто-смена дней выключена');
+    });
+
+    document.getElementById('btn-regenerate-plan').addEventListener('click', () => {
+      generateWorkoutPlan(true);
+      showToast('🔄 Курс пересобран под твой уровень!');
+    });
+
+    document.getElementById('btn-start-workout').addEventListener('click', startWorkoutPlayer);
+
+    // Player controls
+    document.getElementById('btn-close-player').addEventListener('click', () => {
+      clearInterval(playerTimer);
+      document.getElementById('player-modal').classList.add('hidden');
+    });
+
+    document.getElementById('btn-player-pause').addEventListener('click', () => {
+      playerPaused = !playerPaused;
+      const btn = document.getElementById('btn-player-pause');
+      btn.innerHTML = playerPaused
+        ? '<i data-lucide="play" class="w-4 h-4"></i><span>Продолжить</span>'
+        : '<i data-lucide="pause" class="w-4 h-4"></i><span>Пауза</span>';
+      lucide.createIcons();
+    });
+
+    document.getElementById('btn-player-add15').addEventListener('click', () => {
+      playerSeconds += 15;
+      document.getElementById('player-timer-display').textContent = formatTime(playerSeconds);
+    });
+
+    document.getElementById('btn-player-next').addEventListener('click', () => {
+      clearInterval(playerTimer);
+      playTone(620, 0.08, 'sine');
+      playerIdx++;
+      loadPlayerStep();
+    });
+
+    // Video modal close
+    document.getElementById('btn-close-video').addEventListener('click', () => {
+      document.getElementById('video-iframe').src = '';
+      document.getElementById('video-modal').classList.add('hidden');
+    });
+
+    // Sound toggle & Quick backup jump
+    document.getElementById('btn-sound-toggle').addEventListener('click', () => {
+      state.rpg.soundEnabled = !state.rpg.soundEnabled;
+      saveState();
+      updateHUD();
+    });
+
+    document.getElementById('btn-quick-backup').addEventListener('click', () => {
+      document.querySelector('[data-tab="progress"]').click();
+    });
+
+    // Measurements form
+    document.getElementById('form-measurements').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const weight = parseFloat(document.getElementById('input-weight').value);
+      if (!weight || weight <= 0) return;
+      const waist = parseFloat(document.getElementById('input-waist').value) || state.profile.waist;
+      const chest = parseFloat(document.getElementById('input-chest').value) || state.profile.chest;
+      const thigh = parseFloat(document.getElementById('input-thigh').value) || state.profile.thigh;
+
+      const today = new Date().toISOString().slice(0, 10);
+      const last = state.measurements[state.measurements.length - 1];
+      if (last && last.weight === weight && last.waist === waist && last.chest === chest && last.thigh === thigh) {
+        showToast('ℹ️ Данные не изменились — повторная запись не нужна');
+        return;
+      }
+
+      state.profile = { ...state.profile, weight, waist, chest, thigh };
+      let xpGranted = false;
+      if (last && last.date === today) {
+        last.weight = weight;
+        last.waist = waist;
+        last.chest = chest;
+        last.thigh = thigh;
+        if (!state.rpg.lastMeasureXpDate || state.rpg.lastMeasureXpDate !== today) {
+          addHeroXP(15);
+          state.rpg.lastMeasureXpDate = today;
+          xpGranted = true;
+        }
+      } else {
+        state.measurements.push({ date: today, weight, waist, chest, thigh });
+        addHeroXP(15);
+        state.rpg.lastMeasureXpDate = today;
+        xpGranted = true;
+      }
+
+      saveState();
+      updateHUD();
+      renderProgressTab();
+      showToast(xpGranted ? '📏 Замер сохранён локально! +15 XP' : '📏 Замер за сегодня обновлён');
+    });
+
+    // Export / Import JSON Backup
+    document.getElementById('btn-export-json').addEventListener('click', () => {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `iron_quest_backup_${new Date().toISOString().slice(0, 10)}.json`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      showToast('💾 Файл-бэкап скачан!');
+    });
+
+    document.getElementById('input-import-json').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        try {
+          const imported = JSON.parse(ev.target.result);
+          if (!imported.rpg || !imported.profile) throw new Error('Invalid');
+          state = imported;
+          saveState();
+          updateHUD();
+          generateWorkoutPlan();
+          renderProgressTab();
+          showToast('✅ Прогресс успешно восстановлен!');
+        } catch (err) {
+          showToast('❌ Ошибка: неверный формат файла бэкапа');
+        }
+      };
+      reader.readAsText(file);
+      e.target.value = '';
+    });
+
+    // Reset modal
+    document.getElementById('btn-reset-confirm').addEventListener('click', () => {
+      document.getElementById('confirm-modal').classList.remove('hidden');
+    });
+    document.getElementById('btn-cancel-reset').addEventListener('click', () => {
+      document.getElementById('confirm-modal').classList.add('hidden');
+    });
+    document.getElementById('btn-do-reset').addEventListener('click', () => {
+      state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+      saveState();
+      document.getElementById('confirm-modal').classList.add('hidden');
+      updateHUD();
+      generateWorkoutPlan();
+      renderProgressTab();
+      showToast('🔄 Прогресс сброшен к начальному состоянию');
+    });
+
+    // Library filters
+    document.querySelectorAll('.lib-filter').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.lib-filter').forEach(b => {
+          b.className = b === btn
+            ? 'lib-filter px-3 py-1.5 rounded-lg text-xs font-bold bg-cyan-500 text-slate-950'
+            : 'lib-filter px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-slate-300';
+        });
+        renderLibraryTab(btn.dataset.filter);
+      });
+    });
+
+    // ==================== 9. INIT ====================
+    window.addEventListener('DOMContentLoaded', () => {
+      updateHUD();
+      generateWorkoutPlan();
+      lucide.createIcons();
+    });
+  </script>
+</body>
+</html>
