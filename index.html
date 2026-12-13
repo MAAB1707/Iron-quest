@@ -101,6 +101,36 @@
     .anim-superman { animation: char-superman 2.0s ease-in-out infinite; transform-origin: 95px 86px; }
     .anim-neck-head { animation: char-neck-head 3.0s ease-in-out infinite; transform-origin: 95px 50px; }
     .anim-calf-up { animation: char-calf-up 1.5s ease-in-out infinite; }
+    @keyframes char-jack-arms {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(-115deg); }
+    }
+    @keyframes char-jack-arms-r {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(115deg); }
+    }
+    @keyframes char-jack-jump {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+    @keyframes char-knee-l {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-18px); }
+    }
+    @keyframes char-knee-r {
+      0%, 100% { transform: translateY(-18px); }
+      50% { transform: translateY(0px); }
+    }
+    @keyframes char-burpee-jump {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-16px) scaleY(0.95); }
+    }
+    .anim-jack-arm-l { animation: char-jack-arms 0.8s ease-in-out infinite; transform-origin: 83px 40px; }
+    .anim-jack-arm-r { animation: char-jack-arms-r 0.8s ease-in-out infinite; transform-origin: 107px 40px; }
+    .anim-jack-jump { animation: char-jack-jump 0.8s ease-in-out infinite; }
+    .anim-knee-l { animation: char-knee-l 0.65s ease-in-out infinite; }
+    .anim-knee-r { animation: char-knee-r 0.65s ease-in-out infinite; }
+    .anim-burpee-jump { animation: char-burpee-jump 1.3s ease-in-out infinite; }
 
     .glass-card {
       background: linear-gradient(145deg, rgba(19, 27, 46, 0.95), rgba(15, 23, 42, 0.92));
@@ -270,7 +300,7 @@
               </select>
             </div>
           </div>
-          <div class="grid grid-cols-2 sm:grid-cols-5 gap-2" id="mode-buttons">
+          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2" id="mode-buttons">
             <button data-mode="standard" class="mode-btn p-2.5 rounded-xl border text-left transition">
               <div class="text-base mb-0.5">⚔️</div>
               <div class="text-xs font-bold text-white">Всё тело</div>
@@ -295,6 +325,11 @@
               <div class="text-base mb-0.5">🪑</div>
               <div class="text-xs font-bold text-emerald-300">Перерыв у ПК</div>
               <div class="text-[11px] text-slate-400">2 мин · +35 XP</div>
+            </button>
+            <button data-mode="endurance" class="mode-btn p-2.5 rounded-xl border text-left transition">
+              <div class="text-base mb-0.5">🔥</div>
+              <div class="text-xs font-bold text-rose-300">Выносливость</div>
+              <div class="text-[11px] text-slate-400">15 мин · 130 XP</div>
             </button>
           </div>
         </div>
@@ -508,6 +543,7 @@
           <button data-filter="legs" class="lib-filter px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-slate-300">Ноги</button>
           <button data-filter="core" class="lib-filter px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-slate-300">Пресс и Кор</button>
           <button data-filter="posture" class="lib-filter px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-slate-300">Спина и Шея (ПК)</button>
+          <button data-filter="endurance" class="lib-filter px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-slate-300">Выносливость</button>
         </div>
       </div>
       <div id="library-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -839,6 +875,48 @@
         videoId: 'TvbWbYCG_is',
         videoStart: 1,
         anim: 'climber'
+      },
+      {
+        id: 'jumping_jacks',
+        name: 'Джампинг Джек (Прыжки)',
+        category: 'endurance',
+        stat: 'endurance',
+        type: 'time',
+        baseVal: 40,
+        tier: 1,
+        muscles: 'Выносливость · Сердце · Всё тело',
+        tip: 'Приземляйся мягко на носки (без удара в пятку), руки своди полностью над головой.',
+        videoId: '1t8OU3MCUIg',
+        videoStart: 2,
+        anim: 'jacks'
+      },
+      {
+        id: 'high_knees',
+        name: 'Бег с высоким подниманием бедра',
+        category: 'endurance',
+        stat: 'endurance',
+        type: 'time',
+        baseVal: 35,
+        tier: 1,
+        muscles: 'Дыхалка · Ноги · Нижний пресс',
+        tip: 'Держи спину ровно, поднимай колени до уровня пояса, активно помогай руками.',
+        videoId: 'YyDEttD9Q7w',
+        videoStart: 223,
+        anim: 'highknees'
+      },
+      {
+        id: 'burpees_soft',
+        name: 'Бёрпи (Атлетик)',
+        category: 'endurance',
+        stat: 'endurance',
+        type: 'reps',
+        baseVal: 8,
+        tier: 2,
+        muscles: 'Взрывная выносливость · Всё тело',
+        tip: 'Упор лёжа → шаг или прыжок ногами к рукам → выпрыгивание вверх. На усталости можно без прыжка.',
+        videoId: 'A7Dm7LH3JBA',
+        videoStart: 330,
+        anim: 'burpee'
       }
     ];
 
@@ -866,7 +944,8 @@
       { id: 'lvl_5', name: 'Пятый рубеж', desc: 'Достигни 5 уровня', icon: '⭐', check: s => s.rpg.level >= 5 },
       { id: 'workouts_10', name: 'Ветеран дома', desc: '10 тренировок всего', icon: '🏆', check: s => s.history.length >= 10 },
       { id: 'lazy_save', name: 'Хитрый ход', desc: 'Спаси день Ленивым квестом', icon: '⚡', check: s => s.history.some(h => h.mode === 'lazy') },
-      { id: 'measurer', name: 'Аналитик', desc: 'Добавь 2 замера тела', icon: '📊', check: s => s.measurements.length >= 2 }
+      { id: 'measurer', name: 'Аналитик', desc: 'Добавь 2 замера тела', icon: '📊', check: s => s.measurements.length >= 2 },
+      { id: 'cardio_king', name: 'Неутомимый', desc: 'Выносливость 3+ ур.', icon: '🫀', check: s => (s.rpg.stats.endurance || 1) >= 3 }
     ];
 
     // ==================== 2. STATE & LOCAL PERSISTENCE ====================
@@ -875,8 +954,8 @@
       profile: { height: 183, weight: 78.0, waist: 82, chest: 100, thigh: 56 },
       rpg: {
         level: 1, xp: 0, gold: 50, streak: 0, shields: 1,
-        stats: { upper: 1, legs: 1, core: 1, posture: 1 },
-        statXp: { upper: 0, legs: 0, core: 0, posture: 0 },
+        stats: { upper: 1, legs: 1, core: 1, posture: 1, endurance: 1 },
+        statXp: { upper: 0, legs: 0, core: 0, posture: 0, endurance: 0 },
         unlockedPerks: [],
         soundEnabled: true,
         lastWorkoutDate: null
@@ -1223,6 +1302,59 @@
             </g>
             <path d="M 66 26 Q 95 12 124 26" fill="none" stroke="${arrow}" stroke-width="2" stroke-dasharray="4 3"/>`;
           break;
+
+        case 'jacks':
+          inner = `
+            <ellipse cx="95" cy="109" rx="46" ry="6" fill="${floor}"/>
+            <g class="anim-jack-jump">
+              <line x1="88" y1="68" x2="74" y2="104" stroke="${skin}" stroke-width="7.5" stroke-linecap="round"/>
+              <line x1="102" y1="68" x2="116" y2="104" stroke="${skin}" stroke-width="7.5" stroke-linecap="round"/>
+              <rect x="66" y="101" width="13" height="7" rx="3" fill="${shoe}"/>
+              <rect x="111" y="101" width="13" height="7" rx="3" fill="${shoe}"/>
+              <path d="M 82 58 L 108 58 L 112 74 L 78 74 Z" fill="${shorts}"/>
+              <rect x="83" y="30" width="24" height="30" rx="7" fill="${hoodie}" stroke="${hoodieHi}" stroke-width="1.5"/>
+              <circle cx="95" cy="18" r="9.5" fill="${skin}"/>
+              <path d="M 85 15 Q 95 5 105 15 Z" fill="${hair}"/>
+              <line x1="83" y1="40" x2="64" y2="62" stroke="${hoodieHi}" stroke-width="6.5" stroke-linecap="round" class="anim-jack-arm-l"/>
+              <line x1="107" y1="40" x2="126" y2="62" stroke="${hoodieHi}" stroke-width="6.5" stroke-linecap="round" class="anim-jack-arm-r"/>
+            </g>`;
+          break;
+
+        case 'highknees':
+          inner = `
+            <ellipse cx="95" cy="109" rx="44" ry="6" fill="${floor}"/>
+            <g class="anim-knee-l">
+              <polyline points="86,68 70,72 70,96" fill="none" stroke="${skin}" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <rect x="62" y="93" width="13" height="7" rx="3" fill="${shoe}"/>
+            </g>
+            <g class="anim-knee-r">
+              <polyline points="104,68 118,72 118,96" fill="none" stroke="#e2a37d" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <rect x="110" y="93" width="13" height="7" rx="3" fill="${shoe}"/>
+            </g>
+            <path d="M 82 56 L 108 56 L 110 72 L 80 72 Z" fill="${shorts}"/>
+            <rect x="83" y="28" width="24" height="30" rx="7" fill="${hoodie}" stroke="${hoodieHi}" stroke-width="1.5"/>
+            <circle cx="95" cy="16" r="9.5" fill="${skin}"/>
+            <path d="M 85 13 Q 95 3 105 13 Z" fill="${hair}"/>
+            <path d="M 140 85 L 140 54 M 135 60 L 140 53 L 145 60" fill="none" stroke="${arrow}" stroke-width="2.5" stroke-linecap="round"/>`;
+          break;
+
+        case 'burpee':
+          inner = `
+            <ellipse cx="95" cy="109" rx="54" ry="7" fill="${floor}"/>
+            <g class="anim-burpee-jump">
+              <line x1="87" y1="68" x2="83" y2="103" stroke="${skin}" stroke-width="7.5" stroke-linecap="round"/>
+              <line x1="103" y1="68" x2="107" y2="103" stroke="${skin}" stroke-width="7.5" stroke-linecap="round"/>
+              <rect x="75" y="100" width="13" height="7" rx="3" fill="${shoe}"/>
+              <rect x="102" y="100" width="13" height="7" rx="3" fill="${shoe}"/>
+              <path d="M 82 58 L 108 58 L 110 74 L 80 74 Z" fill="${shorts}"/>
+              <rect x="83" y="30" width="24" height="30" rx="7" fill="${hoodie}" stroke="${hoodieHi}" stroke-width="1.5"/>
+              <line x1="83" y1="36" x2="72" y2="12" stroke="${hoodieHi}" stroke-width="6.5" stroke-linecap="round"/>
+              <line x1="107" y1="36" x2="118" y2="12" stroke="${hoodieHi}" stroke-width="6.5" stroke-linecap="round"/>
+              <circle cx="95" cy="18" r="9.5" fill="${skin}"/>
+              <path d="M 85 15 Q 95 5 105 15 Z" fill="${hair}"/>
+            </g>
+            <path d="M 42 74 L 42 40 M 37 46 L 42 39 L 47 46" fill="none" stroke="${arrow}" stroke-width="2.5" stroke-linecap="round"/>`;
+          break;
       }
       return `<svg viewBox="0 0 185 118" class="${sizeClass} select-none">${inner}</svg>`;
     }
@@ -1283,7 +1415,9 @@
 
       let list = [];
       if (mode === 'standard') {
-        list = [...pick('posture', 1), ...pick('upper', 2), ...pick('legs', 2), ...pick('core', 1)];
+        list = [...pick('posture', 1), ...pick('upper', 2), ...pick('legs', 1), ...pick('core', 1), ...pick('endurance', 1)];
+      } else if (mode === 'endurance') {
+        list = [...pick('posture', 1), ...pick('endurance', 2), ...pick('legs', 1), ...pick('core', 1)];
       } else if (mode === 'legs_abs') {
         list = [...pick('posture', 1), ...pick('legs', 3), ...pick('core', 2)];
       } else if (mode === 'upper_posture') {
@@ -1312,7 +1446,8 @@
         legs_abs: { title: 'Усиленный курс: Сильные Ноги + Пресс', time: '~18 мин', xp: 135, gold: 30 },
         upper_posture: { title: 'Курс: Грудь, Плечи, Руки + Осанка', time: '~18 мин', xp: 130, gold: 28 },
         lazy: { title: 'Ленивый мини-квест (Сохраняет серию!)', time: '~5 мин', xp: 45, gold: 10 },
-        pc_break: { title: 'Разминка у ПК (Шея, Спина, Поясница)', time: '~2 мин', xp: 35, gold: 10 }
+        pc_break: { title: 'Разминка у ПК (Шея, Спина, Поясница)', time: '~2 мин', xp: 35, gold: 10 },
+        endurance: { title: 'Выносливость и Кардио (Дыхалка + Жиросжигание)', time: '~15 мин', xp: 130, gold: 30 }
       }[mode];
       const hasBoost = state.rpg.unlockedPerks.includes('xp_boost');
       const finalXp = Math.round(meta.xp * diffMult * (hasBoost ? 1.2 : 1));
@@ -1463,7 +1598,8 @@
         { key: 'upper', label: 'Грудь, Плечи и Руки (Сила)', color: 'bg-rose-500' },
         { key: 'legs', label: 'Ноги и Ягодицы (Мощь)', color: 'bg-cyan-500' },
         { key: 'core', label: 'Пресс и Кор (Стойкость)', color: 'bg-amber-500' },
-        { key: 'posture', label: 'Спина и Шея ПК (Ловкость)', color: 'bg-emerald-500' }
+        { key: 'posture', label: 'Спина и Шея ПК (Ловкость)', color: 'bg-emerald-500' },
+        { key: 'endurance', label: 'Выносливость и Сердце (Кардио)', color: 'bg-sky-500' }
       ];
 
       document.getElementById('rpg-stats-bars').innerHTML = statsCfg.map(st => {
@@ -1768,7 +1904,7 @@
         xp: meta.finalXp
       });
 
-      if (state.settings.autoRotate && ['standard', 'legs_abs', 'upper_posture'].includes(state.settings.activeMode)) {
+      if (state.settings.autoRotate && ['standard', 'legs_abs', 'upper_posture', 'endurance'].includes(state.settings.activeMode)) {
         state.settings.rotationIndex = ((state.settings.rotationIndex || 0) + 1) % ROTATION_CYCLE.length;
         state.settings.activeMode = ROTATION_CYCLE[state.settings.rotationIndex].mode;
       }
